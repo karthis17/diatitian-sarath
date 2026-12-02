@@ -10,7 +10,6 @@ export function SiteFooter() {
             className="logo"
             href="/"
             translate="no"
-            style={{ color: "var(--ink)" }}
           >
             <span className="dot" aria-hidden="true">
               S

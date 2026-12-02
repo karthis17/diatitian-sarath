@@ -153,8 +153,8 @@ export default function HomePage() {
           </Reveal>
         </section>
 
-        <section className="wrap" style={{ paddingTop: 0 }}>
-          <Reveal>
+        <section className="steps-section">
+          <Reveal className="wrap">
             <div className="head">
               <h2>From first call to lasting change</h2>
             </div>
@@ -264,8 +264,8 @@ export default function HomePage() {
           </Reveal>
         </section>
 
-        <section className="wrap" id="faq" style={{ paddingTop: 0 }}>
-          <Reveal>
+        <section className="faq-section" id="faq">
+          <Reveal className="wrap">
             <div className="head">
               <h2>Things people ask before they start</h2>
             </div>
@@ -304,7 +304,7 @@ export default function HomePage() {
           </Reveal>
         </section>
 
-        <section className="wrap" style={{ paddingTop: 0 }}>
+        {/* <section className="wrap">
           <Reveal>
             <div className="head">
               <h2>Simple guides you can use today</h2>
@@ -322,7 +322,7 @@ export default function HomePage() {
               ))}
             </div>
           </Reveal>
-        </section>
+        </section> */}
 
         <BookingSection />
       </main>
