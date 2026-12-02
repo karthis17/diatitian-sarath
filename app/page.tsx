@@ -10,40 +10,41 @@ import sarathHero from "@/public/images/sarath-hero.jpg";
 
 const PLANS = [
   {
-    name: "Kickstart",
+    name: "1 Month Plan",
     duration: "1 month · to get started",
-    price: "₹3,499",
+    price: "₹9,999",
     features: [
-      "Personalised diet chart",
-      "1 follow-up review call",
-      "WhatsApp chat support",
-      "Meal swap suggestions",
+      "Personalised clinical diet chart",
+      "Weekly follow-up check-ins",
+      "Direct WhatsApp chat support",
+      "Tamil & Indian meal swap options",
     ],
     featured: false,
   },
   {
-    name: "Transformation",
-    duration: "3 months · shared with Sarath",
-    price: "₹8,999",
+    name: "2 Months Plan",
+    duration: "2 months · steady hormone & fat-loss momentum",
+    price: "₹14,999",
     tag: "Most chosen",
     features: [
-      "Personalised diet chart",
-      "Weekly follow-up reviews",
+      "Personalised clinical diet chart",
+      "Weekly follow-up review calls",
       "Direct WhatsApp support",
-      "Report evaluation and updates",
+      "Blood report evaluation & plan updates",
+      "Eating-out & travel guidance",
     ],
     featured: true,
   },
   {
-    name: "Complete lifestyle",
-    duration: "6 months · for lasting change",
-    price: "₹15,999",
+    name: "3 Months Plan",
+    duration: "3 months · complete transformation",
+    price: "₹24,999",
     features: [
-      "Personalised diet chart",
-      "Weekly follow-ups",
-      "Plan reviewed against new reports",
+      "Personalised clinical diet chart",
+      "Weekly follow-up review calls",
+      "Plan reviewed against new lab reports",
       "Priority WhatsApp support",
-      "Eating-out and travel guidance",
+      "Long-term maintenance transition",
     ],
     featured: false,
   },
@@ -53,17 +54,17 @@ const GUIDES = [
   {
     slug: "pcod-pcos",
     meta: "Hormonal nutrition · 6 min read",
-    title: "PCOS diet basics: what to eat and what to cut down on",
+    title: "PCOS / PCOD basics: what to eat for regular cycles",
   },
   {
     slug: "thyroid",
     meta: "Metabolism · 4 min read",
-    title: "Thyroid-friendly foods and the myths worth ignoring",
+    title: "Thyroid-friendly Tamil & Indian foods worth keeping",
   },
   {
-    slug: "diabetes",
-    meta: "Everyday Indian cooking · 5 min read",
-    title: "Easy Indian meals that keep blood sugar steady",
+    slug: "periods-hormone-balance",
+    meta: "Cycle health · 5 min read",
+    title: "Everyday kitchen meals for calmer periods & hormone balance",
   },
 ];
 
@@ -75,14 +76,20 @@ export default function HomePage() {
       <main id="main-content">
         <section className="wrap hero">
           <div>
-
+            <span className="hello">
+              <b aria-hidden="true">👋</b>
+              <span>
+                <span translate="no">Sarath</span> · {SITE_CONTACT.title}
+              </span>
+            </span>
             <h1>
               Eat well for your hormones, without giving up the food you love.
             </h1>
             <p className="lead">
-              Personalised Indian diet plans for PCOD/PCOS, thyroid, diabetes
-              and weight management, with a weekly check-in so you never feel on
-              your own.
+              Evidence-based, practical and Tamil-friendly online nutrition
+              programs by <span translate="no">Dietitian Sarath</span> (
+              {SITE_CONTACT.credential}) for weight loss, PCOS/PCOD, thyroid,
+              fertility and women’s wellness.
             </p>
             <div className="actions">
               <a className="btn btn-primary" href="#book">
@@ -111,14 +118,21 @@ export default function HomePage() {
             <div className="hero-photo-frame">
               <Image
                 src={sarathHero}
-                alt="Dietitian Sarath, MSc Clinical Nutrition, seated at his clinic desk with clinical nutrition books"
+                alt="Dietitian Sarath, MSc Clinical Nutrition, Clinical Dietitian and Nutrition Expert seated at his clinic desk"
                 className="hero-photo"
                 sizes="(max-width: 639px) 90vw, (max-width: 899px) 460px, 44vw"
                 placeholder="blur"
                 preload={true}
               />
             </div>
-           
+            <div className="plate-notes">
+              <div className="note n1">
+                <b>{SITE_CONTACT.credential}</b>Evidence-based · Tamil-friendly
+              </div>
+              <div className="note n2">
+                <b>Online programs ✓</b>Weekly check-ins on WhatsApp &amp; call
+              </div>
+            </div>
           </div>
         </section>
 
@@ -134,12 +148,12 @@ export default function HomePage() {
                 from your own kitchen.
               </p>
               <p>
-                Every plan is backed by clinical experience (
+                Every plan is backed by clinical training (
                 {SITE_CONTACT.credential}) and adjusted each week as your body
                 responds — evidence-based, practical and Tamil-friendly.
               </p>
               <p className="sign" translate="no">
-                – Sarath
+                – Dietitian Sarath
               </p>
             </div>
           </Reveal>
@@ -150,8 +164,8 @@ export default function HomePage() {
             <div className="head">
               <h2>Care for what you’re dealing with</h2>
               <p className="lead">
-                Pick the program closest to your goal. Explore each service page
-                or we’ll fine-tune it together on your first call.
+                Explore all 8 online nutrition programs below. Open any service
+                page for details, or we’ll fine-tune it together on your call.
               </p>
             </div>
             <ServiceGrid />
@@ -165,14 +179,14 @@ export default function HomePage() {
             </div>
             <ol className="steps">
               <li>
-                <h3>Free consultation</h3>
-                <p>Share your history, reports and goals in a relaxed call.</p>
+                <h3>Consultation</h3>
+                <p>Share your history, lab reports and goals in a relaxed call.</p>
               </li>
               <li>
                 <h3>Personalised plan</h3>
                 <p>
-                  Get a diet plan built around your condition, routine and food
-                  preferences.
+                  Get a Tamil-friendly diet plan built around your condition,
+                  routine and food preferences.
                 </p>
               </li>
               <li>
@@ -197,8 +211,8 @@ export default function HomePage() {
             <div className="head">
               <h2>Choose the pace that suits you</h2>
               <p className="lead">
-                Every plan includes a personalised diet chart and WhatsApp
-                support.
+                Every online program includes a personalised diet chart, weekly
+                reviews and WhatsApp support.
               </p>
             </div>
             <div className="plan-grid">
@@ -239,29 +253,29 @@ export default function HomePage() {
               <article className="story">
                 <q>
                   My cycles became regular after 4 months with Sarath. The best
-                  part was I never had to starve myself or cut out roti.
+                  part was I never had to starve myself or cut out home food.
                 </q>
                 <span className="result">Regular cycles in 4 months</span>
                 <div className="who">
                   <i aria-hidden="true">P</i>
                   <div>
                     <b>Priya S.</b>
-                    <small>PCOS and weight balance</small>
+                    <small>PCOS / PCOD &amp; weight balance</small>
                   </div>
                 </div>
               </article>
               <article className="story">
                 <q>
-                  My fasting blood sugar dropped from 145 to 102 with simple
-                  food swaps and weekly check-ins. Very patient and
-                  understanding coach.
+                  With simple Tamil-friendly swaps and weekly check-ins, my
+                  thyroid fatigue eased and I lost 6 kg steadily without feeling
+                  weak.
                 </q>
-                <span className="result">Blood sugar: 145 → 102</span>
+                <span className="result">6 kg fat loss &amp; steady energy</span>
                 <div className="who">
-                  <i aria-hidden="true">R</i>
+                  <i aria-hidden="true">K</i>
                   <div>
-                    <b>Rajesh K.</b>
-                    <small>Type 2 diabetes</small>
+                    <b>Kavitha M.</b>
+                    <small>Thyroid health &amp; fat loss</small>
                   </div>
                 </div>
               </article>

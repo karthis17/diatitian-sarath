@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { SERVICES, type ServiceItem } from "@/lib/services";
+import { ServiceCard } from "./ServiceCard";
 
 interface ServiceGridProps {
   items?: ServiceItem[];
@@ -13,18 +13,16 @@ export function ServiceGrid({
   return (
     <div className="programs">
       {items.map((service) => (
-        <Link
+        <ServiceCard
           key={service.slug}
-          className={`prog prog--${service.tone}`}
+          image={service.image}
+          imageAlt={service.imageAlt}
+          title={service.title}
+          subtitle={service.shortDescription}
+          cta={ctaLabel}
           href={`/services/${service.slug}`}
-        >
-          <span className="ic" aria-hidden="true">
-            {service.icon}
-          </span>
-          <h3>{service.title}</h3>
-          <p>{service.shortDescription}</p>
-          <span className="prog-cta">{ctaLabel}</span>
-        </Link>
+          tone={service.tone}
+        />
       ))}
     </div>
   );

@@ -1,3 +1,13 @@
+import type { StaticImageData } from "next/image";
+import weightLossImg from "@/public/images/services/weight-loss.jpg";
+import pcodPcosImg from "@/public/images/services/pcod-pcos.jpg";
+import thyroidImg from "@/public/images/services/thyroid.jpg";
+import fertilityImg from "@/public/images/services/fertility-conception.jpg";
+import periodsImg from "@/public/images/services/periods-hormone-balance.jpg";
+import menopauseImg from "@/public/images/services/menopause-care.jpg";
+import postpartumImg from "@/public/images/services/postpartum-recovery.jpg";
+import wellnessImg from "@/public/images/services/womens-wellness.jpg";
+
 export type ServiceTone = "rose" | "sun-soft" | "sky" | "lilac" | "mint";
 
 export interface ServicePillar {
@@ -20,6 +30,8 @@ export interface ServiceItem {
   slug: string;
   title: string;
   shortDescription: string;
+  image: StaticImageData;
+  imageAlt: string;
   icon: string;
   tone: ServiceTone;
   eyebrow: string;
@@ -38,31 +50,126 @@ export interface ServiceItem {
 
 export const SITE_CONTACT = {
   brand: "Dietitian Sarath",
+  title: "Clinical Dietitian & Nutrition Expert",
   credential: "MSc Clinical Nutrition",
-  tagline: "Evidence-based · Practical · Tamil-friendly",
+  tagline: "Evidence-Based · Practical · Tamil-Friendly · Online Programs",
   whatsappPrimaryUrl: "https://wa.me/916381601975",
   whatsappSecondaryUrl: "https://wa.me/916381612638",
-  phonePrimaryDisplay: "+91 63816 01975",
-  phoneSecondaryDisplay: "+91 63816 12638",
+  phonePrimaryDisplay: "+91 6381601975",
+  phoneSecondaryDisplay: "+91 6381612638",
   email: "hello@dietitiansarath.com",
 } as const;
 
 export const SERVICES: ServiceItem[] = [
   {
-    slug: "pcod-pcos",
-    title: "PCOD / PCOS",
+    slug: "weight-loss",
+    title: "Weight Loss & Fat Loss",
     shortDescription:
-      "Balance hormones, improve insulin sensitivity and support regular cycles.",
-    icon: "🌸",
+      "Sustainable fat loss with everyday Tamil & Indian home meals you can keep eating.",
+    image: weightLossImg,
+    imageAlt:
+      "Colourful Indian nourishment bowl with roasted vegetables, sprouted moong salad, grilled paneer and spiced buttermilk for sustainable fat loss",
+    icon: "🥗",
     tone: "rose",
-    eyebrow: "Hormonal nutrition · PCOD & PCOS",
-    heroTitle: "Support regular cycles and insulin balance without cutting out home food.",
+    eyebrow: "Body composition · Sustainable Fat Loss",
+    heroTitle:
+      "Lose fat steadily without starvation diets, powders or rebound weight.",
     heroLead:
-      "A practical, hormone-friendly Indian diet plan tailored to your cycle pattern, lab reports, cravings and daily schedule — including fertility, period regularity and postpartum hormonal support.",
-    whoItIsFor: "Irregular cycles, insulin resistance, acne, fatigue & fertility prep",
+      "Designed for busy workdays and family kitchens — high-satiety, Tamil-friendly Indian meals that protect your strength, hormones, hair and mood.",
+    whoItIsFor: "Belly fat, stubborn weight, hormonal weight & desk-job routines",
+    timeline: "Steady 2–3 kg/month fat loss pace",
+    checkIns: "Weekly WhatsApp & call check-ins",
+    kitchenFocus: "High-volume poriyal, everyday protein & zero-guilt swaps",
+    overview: [
+      "Fast crash diets drop water and muscle for three weeks, then leave you exhausted and heavier a few months later.",
+      "We build a moderate, comfortable calorie deficit filled with protein, fibre and familiar Tamil & Indian home flavours — plus practical ways to handle weddings, travel and weekend meals without starting over on Monday.",
+    ],
+    pillars: [
+      {
+        title: "Fat loss, not muscle loss",
+        description:
+          "Consistent protein across meals so inches drop while strength, hair and energy hold steady.",
+      },
+      {
+        title: "Hunger & craving control",
+        description:
+          "High-volume vegetables, smart evening snacks and hydration timing so 5 pm cravings don’t derail dinner.",
+      },
+      {
+        title: "Family-kitchen friendly",
+        description:
+          "One pot for the family, smart plating for you — no cooking two separate menus every day.",
+      },
+      {
+        title: "Weekend & eating-out playbook",
+        description:
+          "Simple rules for biriyani, restaurant dinners and celebrations without guilt.",
+      },
+    ],
+    sampleDay: [
+      {
+        time: "Breakfast",
+        title: "Filling, protein-rich start",
+        details:
+          "2 egg omelette with vegetables + 1 toast, or 2 idlis with thick dal sambar and sprouts.",
+      },
+      {
+        time: "Lunch",
+        title: "Balanced home meal",
+        details:
+          "Portioned rice or 2 rotis, 1 bowl curd, generous mixed veg poriyal and grilled fish/soya/dal.",
+      },
+      {
+        time: "Evening",
+        title: "Craving-proof 5 pm snack",
+        details:
+          "Roasted makhana or sundal with tea/coffee instead of fried snacks.",
+      },
+      {
+        time: "Dinner",
+        title: "Protein-forward light dinner",
+        details:
+          "Paneer tikka salad bowl or 2 vegetable dosas with chicken/lentil soup.",
+      },
+    ],
+    included: [
+      "Custom calorie and protein targets matched to your height, hormones and activity",
+      "Weekly inch-loss, weight and habit check-ins",
+      "Office tiffin and travel meal options",
+      "Maintenance transition plan so weight stays off",
+    ],
+    faqs: [
+      {
+        question: "Do I need an intense gym routine to lose weight on this plan?",
+        answer:
+          "No. Nutrition drives most of fat loss. Daily steps and simple home strength work (20–30 minutes, 3 times a week) are plenty to get great results.",
+      },
+      {
+        question: "Are protein powders or fat-burner supplements required?",
+        answer:
+          "Never required. We prioritise regular kitchen foods first and only discuss optional supplements if your routine genuinely needs convenience.",
+      },
+    ],
+  },
+  {
+    slug: "pcod-pcos",
+    title: "PCOS / PCOD Management",
+    shortDescription:
+      "Balance hormones, improve insulin sensitivity and support regular cycles naturally.",
+    image: pcodPcosImg,
+    imageAlt:
+      "Ragi dosa, leafy green poriyal, pomegranate, pumpkin seeds and flaxseeds arranged on ceramic plates for PCOS/PCOD hormonal nutrition",
+    icon: "🌸",
+    tone: "sun-soft",
+    eyebrow: "Hormonal nutrition · PCOS & PCOD Care",
+    heroTitle:
+      "Support regular cycles and insulin balance without cutting out home food.",
+    heroLead:
+      "An evidence-based, practical Indian diet plan tailored to your cycle pattern, lab reports, acne, cravings and daily routine.",
+    whoItIsFor: "Irregular cycles, insulin resistance, acne, hair fall & fatigue",
     timeline: "12–16 weeks for steady cycle rhythm",
     checkIns: "Weekly WhatsApp & call reviews",
-    kitchenFocus: "Millets, dal, fermented batters & balanced plates",
+    kitchenFocus: "Millets, dal, fermented batters & balanced Tamil plates",
     overview: [
       "PCOD and PCOS are rarely solved by skipping rice or starving through dinner. When meals leave you hungry, stress hormones rise and cravings hit harder.",
       "We structure protein, fibre and healthy fats around the Indian and Tamil-friendly meals you already cook — so blood sugar stays steady, ovulation is supported and energy improves through the day.",
@@ -71,7 +178,7 @@ export const SERVICES: ServiceItem[] = [
       {
         title: "Insulin sensitivity first",
         description:
-          "Smart meal pairing with protein and vegetables before refined carbs to blunt post-meal glucose spikes.",
+          "Smart meal pairing with protein and vegetables before carbs to blunt post-meal glucose spikes.",
       },
       {
         title: "Cycle-aware adjustments",
@@ -84,16 +191,17 @@ export const SERVICES: ServiceItem[] = [
           "Gentle calorie balance without crash dieting, protecting muscle mass, hair health and thyroid function.",
       },
       {
-        title: "Women’s life-stage support",
+        title: "Clear lab-report tracking",
         description:
-          "Practical guidance for conception prep, irregular periods, perimenopause and postpartum hormonal recovery.",
+          "Practical adjustments around LH/FSH, fasting insulin, HbA1c, vitamin D and B12 levels.",
       },
     ],
     sampleDay: [
       {
         time: "Morning",
         title: "Soaked methi water + protein breakfast",
-        details: "2 ragi or moong dal dosas with sambar and 1 boiled egg or paneer bhurji.",
+        details:
+          "2 ragi or moong dal dosas with sambar and 1 boiled egg or paneer bhurji.",
       },
       {
         time: "Mid-morning",
@@ -103,12 +211,14 @@ export const SERVICES: ServiceItem[] = [
       {
         time: "Lunch",
         title: "Balanced home plate",
-        details: "Hand-pounded rice or phulkas, generous poriyal/kootu, thick dal or fish curry and curd.",
+        details:
+          "Hand-pounded rice or phulkas, generous poriyal/kootu, thick dal or fish curry and curd.",
       },
       {
         time: "Dinner",
         title: "Light, early & satisfying",
-        details: "Vegetable adai or millet khichdi with roasted chana chutney and sautéed greens.",
+        details:
+          "Vegetable adai or millet khichdi with roasted chana chutney and sautéed greens.",
       },
     ],
     included: [
@@ -124,11 +234,6 @@ export const SERVICES: ServiceItem[] = [
           "Usually no. Unless you have a diagnosed intolerance, we adjust portions, meal order and combinations first so your plan feels livable long term.",
       },
       {
-        question: "Can this help if I am trying to conceive with PCOS?",
-        answer:
-          "Yes. Improving insulin sensitivity, nutrient stores (folate, iron, vitamin D) and cycle regularity builds a stronger foundation alongside your gynaecologist’s care.",
-      },
-      {
         question: "How long before cycles start regulating?",
         answer:
           "Energy, bloating and cravings often improve within 2–3 weeks. Cycle rhythm typically responds over 3–4 months of steady habits.",
@@ -137,16 +242,20 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "thyroid",
-    title: "Thyroid",
+    title: "Thyroid Health",
     shortDescription:
-      "Meals that support metabolism, energy and steady weight.",
+      "Meals that support metabolism, steady energy, digestion and weight stability.",
+    image: thyroidImg,
+    imageAlt:
+      "Warm ginger-tulsi herbal tea with steamed idlis, yellow moong dal sambar, walnuts and Brazil nuts for thyroid nutrition",
     icon: "🍵",
-    tone: "sun-soft",
+    tone: "sky",
     eyebrow: "Metabolic care · Hypothyroid & Hashimoto’s",
-    heroTitle: "Steady energy, calmer digestion and realistic weight control with thyroid care.",
+    heroTitle:
+      "Steady energy, calmer digestion and realistic weight control with thyroid care.",
     heroLead:
       "Built around your thyroid medication timing, morning routine and nutrient needs so fatigue and stubborn weight don’t run your week.",
-    whoItIsFor: "Hypothyroidism, subclinical thyroid, Hashimoto’s & afternoon fatigue",
+    whoItIsFor: "Hypothyroidism, subclinical thyroid, Hashimoto’s & fatigue",
     timeline: "8–12 weeks for energy & steady weight shift",
     checkIns: "Weekly progress & symptom check-ins",
     kitchenFocus: "Selenium, zinc, iron & gut-friendly Indian meals",
@@ -180,22 +289,26 @@ export const SERVICES: ServiceItem[] = [
       {
         time: "Early Morning",
         title: "Thyroid tablet gap respected",
-        details: "Plain warm water after medication; tea/coffee and breakfast 45–60 minutes later.",
+        details:
+          "Plain warm water after medication; tea/coffee and breakfast 45–60 minutes later.",
       },
       {
         time: "Breakfast",
         title: "Warm, protein-led start",
-        details: "Idli with sambar and a side of egg whites or roasted gram podi + soaked walnuts.",
+        details:
+          "Idli with sambar and a side of egg whites or roasted gram podi + soaked walnuts.",
       },
       {
         time: "Lunch",
         title: "Steady afternoon energy",
-        details: "2 chapatis or moderate rice, keerai/greens, dal tadka, curd and cooked vegetables.",
+        details:
+          "2 chapatis or moderate rice, keerai/greens, dal tadka, curd and cooked vegetables.",
       },
       {
         time: "Dinner",
         title: "Easy-to-digest evening meal",
-        details: "Vegetable soup with grilled paneer/chicken or moong dal cheela with mint chutney.",
+        details:
+          "Vegetable soup with grilled paneer/chicken or moong dal cheela with mint chutney.",
       },
     ],
     included: [
@@ -218,269 +331,387 @@ export const SERVICES: ServiceItem[] = [
     ],
   },
   {
-    slug: "diabetes",
-    title: "Diabetes",
+    slug: "fertility-conception",
+    title: "Fertility & Conception Support",
     shortDescription:
-      "Balanced Indian meals that keep blood sugar steady, without bland food.",
-    icon: "🩸",
-    tone: "sky",
-    eyebrow: "Glycaemic care · Type 2 & Prediabetes",
-    heroTitle: "Keep fasting and post-meal sugars steady with real Indian flavour.",
-    heroLead:
-      "Evidence-based portion structure, meal sequencing and smart grain swaps so your HbA1c comes down without eating boiled, tasteless food.",
-    whoItIsFor: "Type 2 diabetes, prediabetes, gestational diabetes & high HbA1c",
-    timeline: "4–12 weeks for measurable glucose stability",
-    checkIns: "Weekly sugar-log review & plan updates",
-    kitchenFocus: "Low-GI plates, fibre starters & balanced South/North Indian meals",
-    overview: [
-      "Most people with diabetes are handed a rigid sheet telling them to stop fruits, skip dinner or eat plain oats every day. That rarely lasts beyond two weeks.",
-      "Instead, we track how your actual meals affect your fasting and post-prandial readings, then adjust fibre, protein and carb portions so your numbers steady while you eat with your family.",
-    ],
-    pillars: [
-      {
-        title: "Meal order & glucose curves",
-        description:
-          "Simple plate sequencing (fibre, protein, then carbs) to flatten post-meal spikes.",
-      },
-      {
-        title: "Smart grain & portion swaps",
-        description:
-          "Right-sized portions of parboiled rice, millets, besan and whole wheat without guesswork.",
-      },
-      {
-        title: "Safe fruit & snacking",
-        description:
-          "Knowing which fruits, nuts and evening snacks fit your sugar targets without evening crashes.",
-      },
-      {
-        title: "Medication-aligned nutrition",
-        description:
-          "Plans coordinated safely with your current oral medicines or insulin schedule to avoid lows.",
-      },
-    ],
-    sampleDay: [
-      {
-        time: "Breakfast",
-        title: "Low-GI morning meal",
-        details: "2 pesarattu or ragi-oats uttapam with vegetable sambar and unsweetened filter coffee/tea.",
-      },
-      {
-        time: "Mid-morning",
-        title: "Controlled fruit + nuts",
-        details: "1 small apple or 100g guava with 6 almonds.",
-      },
-      {
-        time: "Lunch",
-        title: "Plate method Indian thali",
-        details: "Half plate cucumber salad & poriyal, quarter plate dal/chicken, quarter plate rice + buttermilk.",
-      },
-      {
-        time: "Dinner",
-        title: "Light evening glycaemic control",
-        details: "2 phulkas with palak paneer or chana masala and a short 10-minute post-meal walk.",
-      },
-    ],
-    included: [
-      "Review of fasting sugar, PPBS, HbA1c, lipid profile and kidney markers",
-      "Weekly blood sugar log check-ins and meal adjustments",
-      "Festival, travel and restaurant meal strategies",
-      "Practical 10-minute post-meal habit guidance",
-    ],
-    faqs: [
-      {
-        question: "Can I eat rice at lunch if I have Type 2 diabetes?",
-        answer:
-          "Yes, for most clients. When rice is portion-controlled and paired with generous vegetables, dal or fish/chicken, post-meal blood sugar stays far steadier.",
-      },
-      {
-        question: "Will my doctor need to review my medicines as my sugar improves?",
-        answer:
-          "Yes — as your readings improve, share your logs with your doctor so they can safely adjust any medication dosage if needed.",
-      },
-    ],
-  },
-  {
-    slug: "weight-loss",
-    title: "Weight loss",
-    shortDescription:
-      "Sustainable fat loss with food you can keep eating for years.",
-    icon: "🥗",
+      "Nourish egg quality, ovulation health and nutrient stores while preparing to conceive.",
+    image: fertilityImg,
+    imageAlt:
+      "Saffron-almond milk, pomegranate, avocado with pumpkin seeds, spinach poriyal and sprouted moong salad for fertility nutrition",
+    icon: "🌱",
     tone: "lilac",
-    eyebrow: "Body composition · Sustainable Fat Loss",
-    heroTitle: "Lose fat steadily without starvation diets, powders or rebound weight.",
+    eyebrow: "Preconception nutrition · Natural & Assisted Cycles",
+    heroTitle:
+      "Build stronger nutritional foundations for healthy ovulation and conception.",
     heroLead:
-      "Designed for busy workdays and family kitchens — high-satiety Indian meals that protect your strength, mood and social life.",
-    whoItIsFor: "Belly fat, stubborn weight, postpartum weight & desk-job schedules",
-    timeline: "Steady 2–3 kg/month fat loss pace",
-    checkIns: "Weekly measurements, habits & meal tweaks",
-    kitchenFocus: "High-volume sabzis, everyday protein & zero-guilt swaps",
+      "Evidence-based preconception nutrition supporting egg quality, uterine health, blood sugar balance and iron/folate stores alongside your gynaecologist’s plan.",
+    whoItIsFor: "Natural conception prep, PCOS fertility, IUI/IVF nutrition support",
+    timeline: "12+ weeks aligned with egg maturation cycle",
+    checkIns: "Weekly WhatsApp & cycle-phase check-ins",
+    kitchenFocus: "Folate, omega-3, antioxidants, iron & warm home foods",
     overview: [
-      "Fast crash diets drop water and muscle for three weeks, then leave you exhausted and heavier a few months later.",
-      "We build a moderate, comfortable calorie deficit filled with protein, fibre and familiar home flavours — plus realistic ways to handle weddings, work travel and weekend meals without starting over on Monday.",
+      "Preparing for pregnancy starts months before conception. Nutrient deficiencies, insulin spikes, low thyroid reserve or chronic inflammation can quietly affect cycle quality.",
+      "We strengthen your key micronutrients — folate, B12, vitamin D, iron, zinc and omega-3s — using practical, Tamil-friendly home cooking without overwhelming supplement lists.",
     ],
     pillars: [
       {
-        title: "Fat loss, not muscle loss",
+        title: "Ovulation & blood-sugar steadiness",
         description:
-          "Consistent protein across meals so inches drop while strength, hair and energy hold steady.",
+          "Balanced low-GI meals that support healthy insulin and androgen levels during conception prep.",
       },
       {
-        title: "Hunger & craving control",
+        title: "Egg-quality antioxidants",
         description:
-          "High-volume vegetables, smart evening snacks and hydration timing so 5 pm cravings don’t derail dinner.",
+          "Colourful vegetables, pomegranate, nuts, seeds and anti-inflammatory spices in everyday meals.",
       },
       {
-        title: "Family-kitchen friendly",
+        title: "Preconception lab optimisation",
         description:
-          "One pot for the family, smart plating for you — no cooking two separate menus every day.",
+          "Food-first support for haemoglobin, ferritin, vitamin D, B12 and thyroid markers.",
       },
       {
-        title: "Weekend & eating-out playbook",
+        title: "Gentle, stress-free weight balance",
         description:
-          "Simple rules for biriyani, restaurant dinners and celebrations without guilt.",
+          "Healthy fat or lean-mass adjustments without extreme dieting that could disrupt ovulation.",
       },
     ],
     sampleDay: [
       {
-        time: "Breakfast",
-        title: "Filling, protein-rich start",
-        details: "2 egg omelette with vegetables + 1 toast, or 2 idlis with thick dal sambar and sprouts.",
-      },
-      {
-        time: "Lunch",
-        title: "Balanced home meal",
-        details: "Portioned rice or 2 rotis, 1 bowl curd, generous mixed veg curry and grilled fish/soya/dal.",
-      },
-      {
-        time: "Evening",
-        title: "Craving-proof 5 pm snack",
-        details: "Roasted makhana or sundal with tea/coffee instead of fried snacks.",
-      },
-      {
-        time: "Dinner",
-        title: "Protein-forward light dinner",
-        details: "Paneer tikka salad bowl or 2 vegetable dosas with chicken/lentil soup.",
-      },
-    ],
-    included: [
-      "Custom calorie and protein targets matched to your height, work routine and activity",
-      "Weekly photo/inch-loss and habit check-ins",
-      "Office tiffin and travel meal options",
-      "Maintenance transition plan so weight stays off",
-    ],
-    faqs: [
-      {
-        question: "Do I need an intense gym routine to lose weight on this plan?",
-        answer:
-          "No. Nutrition drives most of fat loss. Daily steps and simple home strength work (even 20–30 minutes, 3 times a week) are plenty to get great results.",
-      },
-      {
-        question: "Are protein powders or fat-burner supplements required?",
-        answer:
-          "Never required. We prioritise regular kitchen foods first and only discuss optional supplements if your routine genuinely needs convenience.",
-      },
-    ],
-  },
-  {
-    slug: "weight-gain",
-    title: "Weight gain",
-    shortDescription:
-      "Nourishing, calorie-rich meals to build strength the healthy way.",
-    icon: "🥜",
-    tone: "mint",
-    eyebrow: "Strength & nourishment · Healthy Weight Gain",
-    heroTitle: "Build healthy weight, stamina and muscle without feeling overly stuffed.",
-    heroLead:
-      "Calorie-dense, gut-comfortable Indian meals that help underweight adults and hard-gainers gain steady mass instead of relying on junk food.",
-    whoItIsFor: "Underweight adults, low appetite, fast metabolism & post-illness recovery",
-    timeline: "8–12 weeks for steady lean mass gain",
-    checkIns: "Weekly appetite, digestion & weight check-ins",
-    kitchenFocus: "Nutrient-dense smoothies, nuts, ghee, paneer, eggs & legumes",
-    overview: [
-      "Being told to 'just eat more' doesn’t help when your appetite fills up quickly or your digestion feels heavy after large plates.",
-      "We focus on calorie density without excess volume — using smart additions like nut butters, banana-oat smoothies, paneer, eggs, ghee and timed snacks so you nourish your body comfortably every day.",
-    ],
-    pillars: [
-      {
-        title: "High nutrition in small volumes",
-        description:
-          "Energy-dense additions that boost calories cleanly without leaving you bloated.",
-      },
-      {
-        title: "Digestive comfort first",
-        description:
-          "Spacing meals and choosing easy-to-absorb proteins so your gut handles extra nourishment smoothly.",
-      },
-      {
-        title: "Lean mass over empty fat",
-        description:
-          "Paired protein and strength-training guidance so weight settles cleanly with better stamina.",
-      },
-      {
-        title: "Appetite rhythm building",
-        description:
-          "Consistent meal windows and liquid nourishment options for low-appetite mornings.",
-      },
-    ],
-    sampleDay: [
-      {
-        time: "Breakfast",
-        title: "Calorie-dense morning start",
-        details: "3 stuffed paneer/egg parathas or 3 dosas with peanut chutney + 1 banana-almond shake.",
+        time: "Morning",
+        title: "Warm, antioxidant-rich start",
+        details:
+          "Soaked almonds, walnuts and dates with vegetable omelette or ragi-moong dosa.",
       },
       {
         time: "Mid-morning",
-        title: "Easy energy boost",
-        details: "Handful of dates, cashews and roasted peanuts.",
+        title: "Folate & vitamin C pairing",
+        details:
+          "Fresh pomegranate or orange with sprouted green gram sundal.",
       },
       {
         time: "Lunch",
-        title: "Hearty home thali",
-        details: "Rice with 1 tsp ghee, thick dal, chicken/paneer curry, potato poriyal and sweet curd.",
+        title: "Iron & protein home thali",
+        details:
+          "Hand-pounded rice, murungai keerai/spinach poriyal, thick dal or fish curry and curd.",
       },
       {
-        time: "Bedtime",
-        title: "Overnight recovery sip",
-        details: "Warm turmeric milk with soaked badam/fig paste or roasted chana.",
+        time: "Dinner",
+        title: "Calm, mineral-rich evening",
+        details:
+          "2 chapatis with paneer or chana curry and sautéed vegetables.",
       },
     ],
     included: [
-      "Screening for underlying causes of low weight (iron, B12, thyroid, gut absorption)",
-      "Low-volume, high-calorie smoothie and snack recipes",
-      "Beginner home/gym strength pairing checklist",
-      "Weekly weight and digestion tracking via WhatsApp",
+      "Preconception blood work review (CBC, ferritin, thyroid, HbA1c, vitamin D, B12)",
+      "Cycle-friendly nutrition tailored for natural conception or fertility treatment",
+      "Partner nutrition tips on request for overall family readiness",
+      "Direct WhatsApp guidance across every cycle",
     ],
     faqs: [
       {
-        question: "Why shouldn’t I just eat fast food and sweets to gain weight?",
+        question: "When should I start nutrition support before trying to conceive?",
         answer:
-          "Sugary and deep-fried foods spike triglycerides and add visceral belly fat while leaving you tired. Nutrient-dense home foods build real strength and healthy weight.",
+          "Starting 3 months ahead is ideal because egg quality and nutrient stores respond well over a 90-day window, though positive habits help at any stage.",
       },
       {
-        question: "What if I get full after just half a plate?",
+        question: "Can I follow this alongside IUI or IVF treatment?",
         answer:
-          "We use 4–5 smaller, nutrient-packed meals plus 1 daily smoothie so you reach your surplus easily without uncomfortable fullness.",
+          "Yes. Our food plans stay completely aligned with your fertility specialist’s medications and clinic schedule.",
       },
     ],
   },
   {
-    slug: "healthy-lifestyle",
-    title: "Healthy lifestyle",
+    slug: "periods-hormone-balance",
+    title: "Periods & Hormone Balance",
     shortDescription:
-      "Simple habits for energy, sleep and long-term wellbeing.",
-    icon: "🌿",
-    tone: "rose",
-    eyebrow: "Preventive care · Energy, Gut & Women’s Wellness",
-    heroTitle: "Everyday nutrition for better sleep, calmer digestion and steady energy.",
+      "Ease PMS, cramps, mood swings and irregular cycles through cycle-synced meals.",
+    image: periodsImg,
+    imageAlt:
+      "Sesame-jaggery laddoos, flaxseeds, sunflower seeds, beetroot poriyal, ragi kanji and ginger tea for periods and hormone balance",
+    icon: "🌺",
+    tone: "mint",
+    eyebrow: "Cycle health · PMS, Cramps & Irregularity",
+    heroTitle:
+      "Calmer periods, less bloating and steadier moods across your monthly cycle.",
     heroLead:
-      "Ideal when you don’t want a strict diet — just a clear, practical rhythm for gut health, immunity, hormonal wellness, postpartum recovery or family nutrition.",
-    whoItIsFor: "Fatigue, bloating, busy professionals, postpartum & overall women’s wellness",
-    timeline: "4–8 weeks to lock in effortless routines",
-    checkIns: "Weekly habit review & seasonal meal ideas",
-    kitchenFocus: "Balanced home tiffins, hydration, sleep & gut-friendly staples",
+      "Practical nutrition that supports hormone clearance, magnesium and iron replenishment, and smoother follicular and luteal transitions.",
+    whoItIsFor: "PMS, painful cramps, heavy/scanty flow, late cycles & fatigue",
+    timeline: "2–3 menstrual cycles for calmer symptoms",
+    checkIns: "Weekly check-ins matched to cycle week",
+    kitchenFocus: "Iron, magnesium, sesame, seeds, ginger & anti-inflammatory spices",
     overview: [
-      "Good nutrition isn’t only for managing a diagnosis. Many clients start because they feel sluggish after lunch, sleep lightly or struggle to eat on time during busy workdays.",
-      "We simplify your week with easy breakfast templates, gut-friendly fermented staples, hydration cues and balanced plates that support long-term vitality — including women’s wellness across perimenopause, menopause and postpartum recovery.",
+      "Painful cramps, pre-period sugar cravings, breast tenderness and mid-month energy crashes are signals — not something you simply have to put up with.",
+      "By aligning blood sugar, gut elimination and targeted minerals (iron, magnesium, B6 and omega-3s) through the month, your body handles hormonal shifts far more smoothly.",
+    ],
+    pillars: [
+      {
+        title: "PMS & craving relief",
+        description:
+          "Smart complex carbs and magnesium-rich snacks in the luteal week to curb irritability and sweet cravings.",
+      },
+      {
+        title: "Anti-inflammatory cramp support",
+        description:
+          "Warm ginger, turmeric, omega-3s and hydration habits before and during your flow.",
+      },
+      {
+        title: "Iron & stamina recovery",
+        description:
+          "Bioavailable iron paired with vitamin C so energy doesn’t crash after your period.",
+      },
+      {
+        title: "Gut & oestrogen clearance",
+        description:
+          "Daily fibre, greens and fermented staples to prevent cycle-related constipation and bloating.",
+      },
+    ],
+    sampleDay: [
+      {
+        time: "Morning",
+        title: "Gentle, warming start",
+        details:
+          "Warm ginger-jeera tea with ragi kanji or vegetable pongal and 1 boiled egg/sprouts.",
+      },
+      {
+        time: "Mid-morning",
+        title: "Mineral-rich snack",
+        details:
+          "1 sesame-jaggery laddoo with pumpkin and sunflower seeds.",
+      },
+      {
+        time: "Lunch",
+        title: "Iron & fibre balance",
+        details:
+          "Rice or millet with beetroot/greens poriyal, sambar, lemon rasam and curd.",
+      },
+      {
+        time: "Dinner",
+        title: "Light, bloat-free evening",
+        details:
+          "2 soft moong dal dosas with coconut-coriander chutney and sautéed veggies.",
+      },
+    ],
+    included: [
+      "Cycle-symptom tracking alongside your weekly diet chart",
+      "Simple luteal-week snack swaps for cravings and mood dips",
+      "Iron, B12 and vitamin D evaluation from your blood reports",
+      "WhatsApp support during tough PMS or period days",
+    ],
+    faqs: [
+      {
+        question: "Do I need to do complicated seed-cycling rules every day?",
+        answer:
+          "No. If seeds suit you, we keep them effortless (1 spoon in curd or breakfast); the bigger win is steady blood sugar, iron and sleep.",
+      },
+      {
+        question: "Will this help if my periods come only once in 45–60 days?",
+        answer:
+          "Yes. We identify whether stress, under-eating, thyroid or insulin resistance is delaying ovulation and build a targeted plan around that root cause.",
+      },
+    ],
+  },
+  {
+    slug: "menopause-care",
+    title: "Menopause / Perimenopause Care",
+    shortDescription:
+      "Navigate hot flashes, sleep shifts, bone strength and midlife weight comfortably.",
+    image: menopauseImg,
+    imageAlt:
+      "Ragi idiyappam, sautéed moringa drumstick leaves, sesame chutney, homemade curd, soaked figs and walnuts for menopause nutrition",
+    icon: "🍃",
+    tone: "rose",
+    eyebrow: "Midlife care · Perimenopause & Menopause",
+    heroTitle:
+      "Protect your bones, sleep and waistline through perimenopause and menopause.",
+    heroLead:
+      "Thoughtful midlife nutrition tailored for women in their 40s and 50s — calming hot flashes, supporting muscle mass and keeping energy high.",
+    whoItIsFor: "Hot flashes, belly fat shift, joint stiffness, brain fog & poor sleep",
+    timeline: "8–12 weeks for sleep, energy & waist balance",
+    checkIns: "Weekly WhatsApp & call reviews",
+    kitchenFocus: "Calcium, protein, phytoestrogens, moringa & ragi staples",
+    overview: [
+      "During perimenopause and menopause, declining oestrogen changes how your body stores fat, recovers from stress and protects bone density. Diets that worked at 28 suddenly stop working at 45.",
+      "We raise protein cleanly, build natural calcium and phytoestrogen-rich Tamil foods (like ragi, sesame, soy/legumes and drumstick leaves) into your meals, and steady evening blood sugar for deeper sleep.",
+    ],
+    pillars: [
+      {
+        title: "Bone & joint protection",
+        description:
+          "Daily calcium, vitamin D, vitamin K and protein targets from familiar kitchen foods.",
+      },
+      {
+        title: "Hot-flash & sleep triggers",
+        description:
+          "Adjusting evening caffeine, spicy dinners and late meals to reduce night sweats and waking.",
+      },
+      {
+        title: "Midlife metabolism & muscle",
+        description:
+          "Protein distribution + gentle strength habits to prevent mid-section weight gain.",
+      },
+      {
+        title: "Heart & lipid protection",
+        description:
+          "Soluble fibre, healthy fats and balanced carbs as cholesterol and blood pressure shift.",
+      },
+    ],
+    sampleDay: [
+      {
+        time: "Morning",
+        title: "Calcium & protein breakfast",
+        details:
+          "Ragi idiyappam or ragi dosa with sesame chutney and egg whites or moong dal.",
+      },
+      {
+        time: "Mid-morning",
+        title: "Phytoestrogen & omega-3 bite",
+        details:
+          "Soaked walnuts, figs and a small bowl of papaya or guava.",
+      },
+      {
+        time: "Lunch",
+        title: "Moringa & whole-grain thali",
+        details:
+          "Moderate rice or 2 rotis, drumstick-leaf poriyal, dal/fish curry and homemade curd.",
+      },
+      {
+        time: "Dinner",
+        title: "Cool, sleep-friendly plate",
+        details:
+          "Vegetable millet khichdi or phulkas with palak paneer at least 2 hours before bed.",
+      },
+    ],
+    included: [
+      "Review of lipid profile, blood sugar, thyroid, vitamin D, calcium and B12",
+      "Practical protein & calcium checklist for Indian vegetarian/non-veg kitchens",
+      "Simple strength & mobility pairing tips for midlife vitality",
+      "Weekly WhatsApp check-ins and adjustments",
+    ],
+    faqs: [
+      {
+        question: "Why am I gaining belly weight even though I eat less now?",
+        answer:
+          "Lower oestrogen and subtle muscle loss reduce daily calorie burn and increase stress-cortisol sensitivity. Raising protein and balancing meal timing helps reverse that without starving.",
+      },
+      {
+        question: "Is soya or flaxseed safe during menopause?",
+        answer:
+          "Moderate whole-food servings like tofu, soya chunks or ground flaxseeds are generally safe and helpful for many women, unless advised otherwise by your doctor.",
+      },
+    ],
+  },
+  {
+    slug: "postpartum-recovery",
+    title: "Postpartum Recovery",
+    shortDescription:
+      "Restore strength, support lactation and rebuild energy after childbirth.",
+    image: postpartumImg,
+    imageAlt:
+      "Traditional South Indian postpartum recovery spread with garlic pepper rasam, steamed rice, moong dal, ghee and almond-jaggery balls",
+    icon: "🤱",
+    tone: "sun-soft",
+    eyebrow: "New-mother care · Recovery & Lactation Nutrition",
+    heroTitle:
+      "Heal well, nourish your baby and regain strength without extreme postpartum dieting.",
+    heroLead:
+      "Warm, traditional South Indian recovery wisdom blended with evidence-based clinical nutrition for new mothers — whether breastfeeding or rebuilding energy.",
+    whoItIsFor: "New mothers (0–24 months postpartum), lactation, fatigue & gentle weight loss",
+    timeline: "6–12 weeks for stamina, recovery & steady balance",
+    checkIns: "Flexible weekly WhatsApp check-ins for busy new moms",
+    kitchenFocus: "Easy-digest proteins, warm rasam, dal, methi, nuts & iron",
+    overview: [
+      "Between broken sleep and feeding schedules, new mothers are often pushed toward either heavy ghee-laden sweets all day or sudden crash dieting to drop baby weight.",
+      "Neither serves you well. We honour gentle traditional recovery foods while ensuring adequate protein, iron, calcium, fluids and balanced calories — supporting milk supply first and gradual, healthy fat loss when your body is ready.",
+    ],
+    pillars: [
+      {
+        title: "Tissue healing & stamina",
+        description:
+          "Gentle, easy-to-digest proteins, iron and vitamin C to rebuild blood stores after delivery.",
+      },
+      {
+        title: "Lactation-safe nourishment",
+        description:
+          "Galactagogue-rich kitchen staples (methi, garlic, oats, moringa, milk/curd) and smart hydration cues.",
+      },
+      {
+        title: "Gradual, safe weight recovery",
+        description:
+          "No milk-dipping crash diets — gentle portion balance timed to your postpartum stage.",
+      },
+      {
+        title: "Zero-stress prep for tired days",
+        description:
+          "One-hand snacks and simple family-pot meals that work on 4-hour sleep nights.",
+      },
+    ],
+    sampleDay: [
+      {
+        time: "Morning",
+        title: "Warm, comforting start",
+        details:
+          "Oats or ragi porridge with soaked almonds + 2 soft idlis with sambar or boiled eggs.",
+      },
+      {
+        time: "Mid-morning",
+        title: "One-hand lactation snack",
+        details:
+          "Dry-ginger almond-jaggery ball with a glass of warm milk or jeera water.",
+      },
+      {
+        time: "Lunch",
+        title: "Restorative South Indian meal",
+        details:
+          "Soft rice with moong dal and 1 tsp ghee, garlic-pepper rasam, keerai and paneer/fish.",
+      },
+      {
+        time: "Dinner",
+        title: "Gentle evening nourishment",
+        details:
+          "Vegetable khichdi or 2 phulkas with light dal/chicken stew and warm milk later if hungry.",
+      },
+    ],
+    included: [
+      "Stage-specific plan tailored for vaginal or C-section recovery",
+      "Postpartum haemoglobin, thyroid, vitamin D and calcium review",
+      "Nursing-friendly hydration and snack planner",
+      "Flexible WhatsApp support that fits around baby’s schedule",
+    ],
+    faqs: [
+      {
+        question: "Can I lose pregnancy weight while breastfeeding?",
+        answer:
+          "Yes — gently and safely, once your feeding rhythm is established. We avoid steep deficits so your energy and milk supply stay protected.",
+      },
+      {
+        question: "What if I delivered over a year ago and still feel depleted?",
+        answer:
+          "Postpartum nutrient depletion can linger for years. We test for iron, B12, vitamin D and thyroid gaps and rebuild your stamina step by step.",
+      },
+    ],
+  },
+  {
+    slug: "womens-wellness",
+    title: "Overall Women’s Wellness",
+    shortDescription:
+      "Practical everyday nutrition for energy, gut health, immunity and long-term vitality.",
+    image: wellnessImg,
+    imageAlt:
+      "Tamil-friendly women's wellness meal spread with vegetable millet pongal, spiced buttermilk, fresh guava, papaya, sundal and greens poriyal",
+    icon: "🌿",
+    tone: "sky",
+    eyebrow: "Preventive care · Everyday Women’s Health",
+    heroTitle:
+      "Feel energetic through workdays, sleep deeper and keep your gut calm every day.",
+    heroLead:
+      "Ideal when you don’t want a strict medical diet — just an evidence-based, Tamil-friendly rhythm for digestion, hair/skin health, immunity and lifelong wellbeing.",
+    whoItIsFor: "Fatigue, bloating, hair fall, busy professionals & preventive care",
+    timeline: "4–8 weeks to lock in effortless habits",
+    checkIns: "Weekly habit review & seasonal meal ideas",
+    kitchenFocus: "Balanced home tiffins, chaas, millets, greens & hydration",
+    overview: [
+      "Good nutrition isn’t only for managing a diagnosis. Many women reach out because they feel sleepy after lunch, struggle with acidity and bloating, notice hair thinning or simply skip meals during busy workdays.",
+      "We simplify your week with realistic breakfast templates, gut-friendly fermented staples, micronutrient boosts and balanced family plates that keep you feeling strong year-round.",
     ],
     pillars: [
       {
@@ -494,54 +725,58 @@ export const SERVICES: ServiceItem[] = [
           "Eliminating mid-afternoon crashes by balancing morning coffee, lunch carbs and afternoon snacks.",
       },
       {
-        title: "Sleep & stress nutrition",
+        title: "Hair, skin & micronutrient strength",
         description:
-          "Magnesium-rich dinners, caffeine cut-off times and evening routines for deeper rest.",
+          "Food-first coverage of iron, zinc, protein, vitamin D and B12 often missed in rushed routines.",
       },
       {
-        title: "Life-stage & family habits",
+        title: "Simple Tamil-friendly templates",
         description:
-          "Support for postpartum recovery, perimenopause/menopause care and practical family meal planning.",
+          "15-minute weekday breakfasts and desk-ready lunch boxes without exotic ingredients.",
       },
     ],
     sampleDay: [
       {
         time: "Breakfast",
         title: "Quick 10-minute weekday start",
-        details: "Vegetable pongal or oats upma with boiled egg/sprouts and chutney.",
+        details:
+          "Vegetable millet pongal or oats upma with boiled egg/sprouts and chutney.",
       },
       {
         time: "Lunch",
         title: "Desk-friendly balanced tiffin",
-        details: "Lemon or curd rice paired with rajma/chana sundal and a crunchy veggie box.",
+        details:
+          "Lemon or curd rice paired with rajma/chana sundal and a crunchy veggie box.",
       },
       {
         time: "Evening",
         title: "Light refresher",
-        details: "Buttermilk or green tea with mixed seeds and seasonal fruit.",
+        details:
+          "Spiced buttermilk with curry leaves, mixed seeds and guava/papaya.",
       },
       {
         time: "Dinner",
         title: "Early, sleep-supporting plate",
-        details: "2 soft dosas or chapatis with vegetable kurma/dal at least 2 hours before bed.",
+        details:
+          "2 soft dosas or chapatis with vegetable kurma/dal at least 2 hours before bed.",
       },
     ],
     included: [
       "Full lifestyle & eating-rhythm audit across weekdays and weekends",
-      "Simple 15-minute Indian meal and tiffin ideas",
+      "Simple 15-minute Tamil & Indian meal and tiffin ideas",
       "Micronutrient check for vitamin D, B12, iron and calcium",
       "Weekly WhatsApp accountability to keep habits effortless",
     ],
     faqs: [
       {
-        question: "Is this program suitable if I have no medical condition?",
+        question: "Is this program suitable if I have no diagnosed condition?",
         answer:
-          "Yes! It’s built specifically for people who want preventive care, better digestion, consistent energy and long-term habits.",
+          "Yes! It’s built specifically for women who want preventive care, better digestion, consistent energy and sustainable everyday habits.",
       },
       {
-        question: "Can this support postpartum recovery or perimenopause?",
+        question: "Will the meal plan work if I cook for my whole family?",
         answer:
-          "Absolutely. We tailor protein, calcium, iron and recovery meals to support new mothers as well as women navigating perimenopause and menopause.",
+          "Absolutely. Every suggestion uses regular Indian kitchen ingredients so you never feel isolated at the dining table.",
       },
     ],
   },

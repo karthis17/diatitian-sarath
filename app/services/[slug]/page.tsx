@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -84,22 +85,26 @@ export default async function ServiceDetailPage({
           <aside
             className={`service-summary-card service-summary-card--${service.tone}`}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <span
-                style={{ fontSize: "2.2rem", lineHeight: 1 }}
-                aria-hidden="true"
-              >
-                {service.icon}
-              </span>
-              <div>
-                <h2 style={{ fontSize: "clamp(1.35rem, 1.15rem + 0.7vw, 1.6rem)" }}>
-                  {service.title}
-                </h2>
-                <p style={{ color: "var(--muted)", fontSize: "0.95rem" }}>
-                  <span translate="no">{SITE_CONTACT.brand}</span> ·{" "}
-                  {SITE_CONTACT.credential}
-                </p>
-              </div>
+            <div className="service-detail-media">
+              <Image
+                src={service.image}
+                alt={service.imageAlt}
+                fill
+                preload={true}
+                placeholder="blur"
+                className="service-card-img"
+                sizes="(max-width: 899px) 90vw, 440px"
+              />
+            </div>
+
+            <div>
+              <h2 style={{ fontSize: "clamp(1.35rem, 1.15rem + 0.7vw, 1.6rem)" }}>
+                {service.title}
+              </h2>
+              <p style={{ color: "var(--muted)", fontSize: "0.95rem" }}>
+                <span translate="no">{SITE_CONTACT.brand}</span> ·{" "}
+                {SITE_CONTACT.credential}
+              </p>
             </div>
 
             <div className="service-meta-box">
@@ -189,7 +194,7 @@ export default async function ServiceDetailPage({
               </ul>
               <div style={{ marginTop: "0.5rem" }}>
                 <Link className="btn btn-ghost" href="/#plans">
-                  Compare 1, 3 &amp; 6-Month Plans
+                  Compare 1, 2 &amp; 3-Month Plans
                 </Link>
               </div>
             </div>

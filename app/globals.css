@@ -120,7 +120,7 @@ a, button, summary, input, select {
 }
 
 .wrap {
-  width: min(1120px, 100% - 2rem);
+  width: min(1440px, 100% - 2rem);
   margin-inline: auto;
 }
 
@@ -622,33 +622,54 @@ section {
 
 .programs {
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1.1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .programs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .programs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
 }
 
 .prog {
   border-radius: 24px;
-  padding: 1.35rem;
+  padding: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
   text-decoration: none;
   min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
   transform-origin: center;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
 }
 
 @media (min-width: 640px) {
   .prog {
     border-radius: 28px;
-    padding: 1.6rem;
-    gap: 0.7rem;
   }
 }
 
 @media (hover: hover) {
   .prog:hover {
     transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--leaf) 35%, var(--line));
+  }
+
+  .prog:hover .service-card-img {
+    transform: scale(1.03);
+  }
+
+  .prog:hover .prog-cta svg {
+    transform: translateX(3px);
   }
 }
 
@@ -662,9 +683,34 @@ section {
 .prog--lilac { background: var(--lilac); }
 .prog--mint { background: var(--mint); }
 
-.prog .ic {
-  font-size: 1.85rem;
-  line-height: 1;
+.service-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+
+.service-card-img {
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card-body {
+  padding: 1.2rem 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+@media (min-width: 640px) {
+  .service-card-body {
+    padding: 1.35rem 1.45rem 1.5rem;
+    gap: 0.55rem;
+  }
 }
 
 .prog p {
@@ -674,14 +720,32 @@ section {
 
 .prog span.prog-cta {
   margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-weight: 600;
-  padding-top: 0.5rem;
+  padding-top: 0.55rem;
   font-size: 0.95rem;
+  color: var(--leaf);
 }
 
-.prog:hover span.prog-cta {
+.prog span.prog-cta svg {
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prog:hover span.prog-cta span {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.service-detail-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
 }
 
 /* steps */

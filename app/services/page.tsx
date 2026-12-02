@@ -8,7 +8,7 @@ import { BookingSection } from "@/components/BookingSection";
 export const metadata: Metadata = {
   title: "Nutrition Programs & Services",
   description:
-    "Explore personalised clinical nutrition programs by Dietitian Sarath for PCOD/PCOS, thyroid, diabetes, weight loss, weight gain and everyday lifestyle care.",
+    "Explore evidence-based, practical and Tamil-friendly nutrition programs by Dietitian Sarath (MSc Clinical Nutrition) for weight loss, PCOS/PCOD, thyroid, fertility, hormone balance, menopause, postpartum recovery and women’s wellness.",
 };
 
 export default function ServicesIndexPage() {

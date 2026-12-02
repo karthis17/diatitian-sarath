@@ -18,10 +18,9 @@ export function SiteFooter() {
             <span>Dietitian&nbsp;Sarath</span>
           </Link>
           <p style={{ marginTop: "0.8rem", maxWidth: "32ch" }}>
-            {SITE_CONTACT.credential}. Personalised nutrition for hormonal
-            health, thyroid, diabetes and sustainable weight management.
+            {SITE_CONTACT.title} · {SITE_CONTACT.credential}.
           </p>
-          <p style={{ marginTop: "0.5rem", fontSize: "0.88rem" }}>
+          <p style={{ marginTop: "0.45rem", fontSize: "0.88rem" }}>
             {SITE_CONTACT.tagline}
           </p>
         </div>
@@ -54,9 +53,11 @@ export function SiteFooter() {
             WhatsApp ({SITE_CONTACT.phonePrimaryDisplay})
           </a>
           <a
-            href={`tel:${SITE_CONTACT.phoneSecondaryDisplay.replace(/\s+/g, "")}`}
+            href={SITE_CONTACT.whatsappSecondaryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            Call ({SITE_CONTACT.phoneSecondaryDisplay})
+            WhatsApp / Call ({SITE_CONTACT.phoneSecondaryDisplay})
           </a>
           <a href={`mailto:${SITE_CONTACT.email}`}>{SITE_CONTACT.email}</a>
         </div>
