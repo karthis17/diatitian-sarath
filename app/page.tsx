@@ -76,12 +76,7 @@ export default function HomePage() {
       <main id="main-content">
         <section className="wrap hero">
           <div>
-            <span className="hello">
-              <b aria-hidden="true">👋</b>
-              <span>
-                <span translate="no">Sarath</span> · {SITE_CONTACT.title}
-              </span>
-            </span>
+
             <h1>
               Eat well for your hormones, without giving up the food you love.
             </h1>
@@ -104,14 +99,7 @@ export default function HomePage() {
                 Chat on WhatsApp
               </a>
             </div>
-            <div className="proof">
-              <div>
-                <strong>500+</strong>clients guided
-              </div>
-              <div>
-                <strong>8+ years</strong>of clinical practice
-              </div>
-            </div>
+
           </div>
 
           <div className="plate">
@@ -125,14 +113,7 @@ export default function HomePage() {
                 preload={true}
               />
             </div>
-            <div className="plate-notes">
-              <div className="note n1">
-                <b>{SITE_CONTACT.credential}</b>Evidence-based · Tamil-friendly
-              </div>
-              <div className="note n2">
-                <b>Online programs ✓</b>Weekly check-ins on WhatsApp &amp; call
-              </div>
-            </div>
+
           </div>
         </section>
 
