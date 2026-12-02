@@ -1,0 +1,232 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { ServiceGrid } from "@/components/ServiceGrid";
+import { BookingSection } from "@/components/BookingSection";
+import { Reveal } from "@/components/Reveal";
+import { getServiceBySlug, SERVICES, SITE_CONTACT } from "@/lib/services";
+
+export function generateStaticParams() {
+  return SERVICES.map((service) => ({
+    slug: service.slug,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/services/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    return {
+      title: "Program Not Found",
+    };
+  }
+
+  return {
+    title: `${service.title} Nutrition Program`,
+    description: service.heroLead,
+  };
+}
+
+export default async function ServiceDetailPage({
+  params,
+}: PageProps<"/services/[slug]">) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    notFound();
+  }
+
+  const otherServices = SERVICES.filter((item) => item.slug !== service.slug);
+
+  return (
+    <>
+      <SiteHeader bookHref="#book" />
+
+      <main id="main-content">
+        <section className="wrap service-hero">
+          <div>
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">/</span>
+              <Link href="/services">Programs</Link>
+              <span aria-hidden="true">/</span>
+              <span>{service.title}</span>
+            </nav>
+
+            <span className="hello">
+              <b aria-hidden="true">{service.icon}</b>
+              {service.eyebrow}
+            </span>
+            <h1>{service.heroTitle}</h1>
+            <p className="lead">{service.heroLead}</p>
+
+            <div className="actions">
+              <a className="btn btn-primary" href="#book">
+                Book a Free Consultation
+              </a>
+              <a
+                className="btn btn-ghost"
+                href={SITE_CONTACT.whatsappPrimaryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <aside
+            className={`service-summary-card service-summary-card--${service.tone}`}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+              <span
+                style={{ fontSize: "2.2rem", lineHeight: 1 }}
+                aria-hidden="true"
+              >
+                {service.icon}
+              </span>
+              <div>
+                <h2 style={{ fontSize: "clamp(1.35rem, 1.15rem + 0.7vw, 1.6rem)" }}>
+                  {service.title}
+                </h2>
+                <p style={{ color: "var(--muted)", fontSize: "0.95rem" }}>
+                  <span translate="no">{SITE_CONTACT.brand}</span> ·{" "}
+                  {SITE_CONTACT.credential}
+                </p>
+              </div>
+            </div>
+
+            <div className="service-meta-box">
+              <div className="service-meta-row">
+                <span>Best suited for</span>
+                <strong>{service.whoItIsFor}</strong>
+              </div>
+              <div className="service-meta-row">
+                <span>Typical timeline</span>
+                <strong>{service.timeline}</strong>
+              </div>
+              <div className="service-meta-row">
+                <span>Follow-ups</span>
+                <strong>{service.checkIns}</strong>
+              </div>
+              <div className="service-meta-row">
+                <span>Kitchen style</span>
+                <strong>{service.kitchenFocus}</strong>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section className="about">
+          <Reveal className="wrap">
+            <h2>How we approach {service.title.toLowerCase()} together</h2>
+            <div>
+              {service.overview.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p className="sign" translate="no">
+                – Sarath
+              </p>
+            </div>
+          </Reveal>
+        </section>
+
+        <section className="wrap">
+          <Reveal>
+            <div className="head">
+              <h2>What your plan focuses on</h2>
+              <p className="lead">
+                Practical clinical pillars adapted to your lab reports, work
+                hours and family meals.
+              </p>
+            </div>
+            <div className="pillars-grid">
+              {service.pillars.map((pillar) => (
+                <article key={pillar.title} className="pillar-card">
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.description}</p>
+                </article>
+              ))}
+            </div>
+          </Reveal>
+        </section>
+
+        <section className="meal-band">
+          <Reveal className="wrap">
+            <div className="head">
+              <h2>What a typical day can look like</h2>
+              <p className="lead">
+                Sample Indian and Tamil-friendly home meals — customised during
+                your first call to match your preferences and cooking schedule.
+              </p>
+            </div>
+            <div className="meal-grid">
+              {service.sampleDay.map((meal) => (
+                <article key={meal.time} className="meal-card">
+                  <span className="meal-time">{meal.time}</span>
+                  <h3>{meal.title}</h3>
+                  <p>{meal.details}</p>
+                </article>
+              ))}
+            </div>
+          </Reveal>
+        </section>
+
+        <section className="wrap">
+          <Reveal className="checklist-split">
+            <div className="info-panel">
+              <h2>Included in this program</h2>
+              <ul className="tick-list">
+                {service.included.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div style={{ marginTop: "0.5rem" }}>
+                <Link className="btn btn-ghost" href="/#plans">
+                  Compare 1, 3 &amp; 6-Month Plans
+                </Link>
+              </div>
+            </div>
+
+            <div>
+              <div className="head" style={{ marginBottom: "1rem" }}>
+                <h2>Common questions on {service.title}</h2>
+              </div>
+              <div className="faq">
+                {service.faqs.map((faq) => (
+                  <details key={faq.question}>
+                    <summary>{faq.question}</summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
+        <section className="wrap" style={{ paddingTop: 0 }}>
+          <Reveal>
+            <div className="head">
+              <h2>Explore other nutrition programs</h2>
+            </div>
+            <ServiceGrid items={otherServices} ctaLabel="View Program" />
+          </Reveal>
+        </section>
+
+        <BookingSection
+          defaultProgram={service.title}
+          heading={`Start your ${service.title} plan`}
+          description="Book a free consultation call. Share your reports and daily routine, and we’ll build a practical plan together."
+        />
+      </main>
+
+      <SiteFooter />
+    </>
+  );
+}
