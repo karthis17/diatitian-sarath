@@ -21,6 +21,12 @@ export interface SampleMeal {
   details: string;
 }
 
+export interface ServiceSymptom {
+  icon: string;
+  title: string;
+  description: string;
+}
+
 export interface ServiceFaq {
   question: string;
   answer: string;
@@ -41,12 +47,18 @@ export interface ServiceItem {
   timeline: string;
   checkIns: string;
   kitchenFocus: string;
+  seoTitle: string;
+  seoDescription: string;
+  keywords: string[];
+  symptoms: ServiceSymptom[];
   overview: string[];
   pillars: ServicePillar[];
   sampleDay: SampleMeal[];
   included: string[];
   faqs: ServiceFaq[];
 }
+
+export const SITE_URL = "https://dietitiansarath.com";
 
 export const SITE_CONTACT = {
   brand: "Dietitian Sarath",
@@ -77,8 +89,44 @@ export const SERVICES: ServiceItem[] = [
     heroLead:
       "Designed for busy workdays and family kitchens — high-satiety, Tamil-friendly Indian meals that protect your strength, hormones, hair and mood.",
     whoItIsFor: "Belly fat, stubborn weight, hormonal weight & desk-job routines",
+    seoTitle: "Online Weight Loss & Fat Loss Dietitian | Tamil & Indian Diet Plan",
+    seoDescription:
+      "Lose fat steadily with Dietitian Sarath (MSc Clinical Nutrition). Personalised Tamil & Indian home-food weight loss plans with daily WhatsApp follow-ups.",
+    keywords: [
+      "online weight loss dietitian",
+      "Tamil weight loss diet plan",
+      "Indian fat loss nutritionist",
+      "clinical dietitian for belly fat",
+      "sustainable weight loss online",
+    ],
+    symptoms: [
+      {
+        icon: "⚖️",
+        title: "Stubborn Belly Fat",
+        description:
+          "Desk-job routines and skipped meals often store fat around the waist even when total calories seem low.",
+      },
+      {
+        icon: "🔄",
+        title: "Crash-Diet Rebound",
+        description:
+          "Restrictive diets drop water and muscle quickly, triggering fatigue and rebound weight gain within weeks.",
+      },
+      {
+        icon: "🍫",
+        title: "Evening Cravings",
+        description:
+          "Under-eating protein at breakfast and lunch drives 5 pm sugar cravings and heavy late-night dinners.",
+      },
+      {
+        icon: "🩺",
+        title: "Hormonal Weight Gain",
+        description:
+          "PCOS, thyroid imbalance or high stress make standard calorie-cutting ineffective without metabolic support.",
+      },
+    ],
     timeline: "Steady 2–3 kg/month fat loss pace",
-    checkIns: "Weekly WhatsApp & call check-ins",
+    checkIns: "Daily WhatsApp & call check-ins",
     kitchenFocus: "High-volume poriyal, everyday protein & zero-guilt swaps",
     overview: [
       "Fast crash diets drop water and muscle for three weeks, then leave you exhausted and heavier a few months later.",
@@ -134,7 +182,7 @@ export const SERVICES: ServiceItem[] = [
     ],
     included: [
       "Custom calorie and protein targets matched to your height, hormones and activity",
-      "Weekly inch-loss, weight and habit check-ins",
+      "Daily inch-loss, weight and habit check-ins",
       "Office tiffin and travel meal options",
       "Maintenance transition plan so weight stays off",
     ],
@@ -167,8 +215,44 @@ export const SERVICES: ServiceItem[] = [
     heroLead:
       "An evidence-based, practical Indian diet plan tailored to your cycle pattern, lab reports, acne, cravings and daily routine.",
     whoItIsFor: "Irregular cycles, insulin resistance, acne, hair fall & fatigue",
+    seoTitle: "PCOS & PCOD Dietitian Online | Hormone & Cycle Nutrition Plan",
+    seoDescription:
+      "Manage PCOS/PCOD naturally with evidence-based Tamil & Indian home meals. Address insulin resistance, irregular periods, acne and weight with daily check-ins.",
+    keywords: [
+      "PCOS dietitian online",
+      "PCOD Indian diet chart",
+      "Tamil PCOS nutritionist",
+      "insulin resistance PCOS diet",
+      "PCOS weight loss and cycle balance",
+    ],
+    symptoms: [
+      {
+        icon: "✨",
+        title: "Acne & Hair Thinning",
+        description:
+          "Elevated androgens and insulin resistance can trigger jawline breakouts, facial hair and scalp hair fall.",
+      },
+      {
+        icon: "📅",
+        title: "Irregular Periods",
+        description:
+          "Delayed, missed or unpredictable menstrual cycles signal disrupted ovulation and hormone signalling.",
+      },
+      {
+        icon: "⚖️",
+        title: "Midsection Weight Gain",
+        description:
+          "Insulin resistance makes your body store energy easily and causes post-meal energy crashes.",
+      },
+      {
+        icon: "🌸",
+        title: "Fertility & Ovulation",
+        description:
+          "Balancing blood sugar and inflammation supports regular ovulation and healthier hormone rhythms.",
+      },
+    ],
     timeline: "12–16 weeks for steady cycle rhythm",
-    checkIns: "Weekly WhatsApp & call reviews",
+    checkIns: "Daily WhatsApp & call reviews",
     kitchenFocus: "Millets, dal, fermented batters & balanced Tamil plates",
     overview: [
       "PCOD and PCOS are rarely solved by skipping rice or starving through dinner. When meals leave you hungry, stress hormones rise and cravings hit harder.",
@@ -225,7 +309,7 @@ export const SERVICES: ServiceItem[] = [
       "Full evaluation of LH/FSH, fasting insulin, HbA1c, vitamin D and B12 reports",
       "Customised weekly meal chart built around your family kitchen",
       "Craving & eating-out swaps so social meals stay stress-free",
-      "Direct WhatsApp guidance between weekly check-in calls",
+      "Direct WhatsApp guidance with daily check-in support",
     ],
     faqs: [
       {
@@ -256,8 +340,44 @@ export const SERVICES: ServiceItem[] = [
     heroLead:
       "Built around your thyroid medication timing, morning routine and nutrient needs so fatigue and stubborn weight don’t run your week.",
     whoItIsFor: "Hypothyroidism, subclinical thyroid, Hashimoto’s & fatigue",
+    seoTitle: "Thyroid Dietitian Online | Hypothyroidism & Hashimoto’s Meal Plan",
+    seoDescription:
+      "Support thyroid metabolism, energy and steady fat loss with Dietitian Sarath. Medication-safe Indian & Tamil home meals with daily WhatsApp follow-ups.",
+    keywords: [
+      "thyroid dietitian online",
+      "hypothyroidism Indian diet plan",
+      "Hashimoto nutritionist India",
+      "Tamil thyroid diet chart",
+      "thyroid weight loss nutrition",
+    ],
+    symptoms: [
+      {
+        icon: "🔋",
+        title: "Morning Fatigue & Fog",
+        description:
+          "Sluggish thyroid conversion leaves you waking up tired even after a full night of sleep.",
+      },
+      {
+        icon: "⚖️",
+        title: "Unexplained Weight Gain",
+        description:
+          "Slowed resting metabolism causes steady weight creep and fluid retention despite eating less.",
+      },
+      {
+        icon: "💇‍♀️",
+        title: "Hair Fall & Dry Skin",
+        description:
+          "Low ferritin, zinc, selenium and thyroid hormone levels weaken hair roots and dry out skin.",
+      },
+      {
+        icon: "🌿",
+        title: "Bloating & Constipation",
+        description:
+          "Slower gut motility in hypothyroidism causes heaviness, gas and sluggish digestion.",
+      },
+    ],
     timeline: "8–12 weeks for energy & steady weight shift",
-    checkIns: "Weekly progress & symptom check-ins",
+    checkIns: "Daily progress & symptom check-ins",
     kitchenFocus: "Selenium, zinc, iron & gut-friendly Indian meals",
     overview: [
       "Living with hypothyroidism often means feeling exhausted despite eating very little. Extreme calorie cuts only slow your metabolism further and worsen hair fall.",
@@ -346,8 +466,44 @@ export const SERVICES: ServiceItem[] = [
     heroLead:
       "Evidence-based preconception nutrition supporting egg quality, uterine health, blood sugar balance and iron/folate stores alongside your gynaecologist’s plan.",
     whoItIsFor: "Natural conception prep, PCOS fertility, IUI/IVF nutrition support",
+    seoTitle: "Fertility Nutritionist Online | Preconception & IVF Diet Plan",
+    seoDescription:
+      "Prepare your body for natural conception or IUI/IVF with clinical preconception nutrition. Egg quality, iron, folate and Indian meal plans by Dietitian Sarath.",
+    keywords: [
+      "fertility nutritionist online",
+      "preconception diet plan India",
+      "IVF IUI nutrition support",
+      "PCOS fertility dietitian",
+      "egg quality Indian diet",
+    ],
+    symptoms: [
+      {
+        icon: "🌱",
+        title: "3–6 Month Conception Prep",
+        description:
+          "Targeted nutrition builds iron, folate and antioxidant reserves before you start trying to conceive.",
+      },
+      {
+        icon: "🥚",
+        title: "Egg Quality & Ovulation",
+        description:
+          "Anti-inflammatory Indian meals and steady blood sugar support healthier egg maturation and luteal health.",
+      },
+      {
+        icon: "🧪",
+        title: "Nutrient & Lab Gaps",
+        description:
+          "Correcting low ferritin, vitamin D, B12 and borderline glucose creates a stronger foundation for pregnancy.",
+      },
+      {
+        icon: "🩺",
+        title: "IUI & IVF Nutrition Support",
+        description:
+          "Gentle, protein-rich meal plans tailored to support your body alongside clinical fertility treatments.",
+      },
+    ],
     timeline: "12+ weeks aligned with egg maturation cycle",
-    checkIns: "Weekly WhatsApp & cycle-phase check-ins",
+    checkIns: "Daily WhatsApp & cycle-phase check-ins",
     kitchenFocus: "Folate, omega-3, antioxidants, iron & warm home foods",
     overview: [
       "Preparing for pregnancy starts months before conception. Nutrient deficiencies, insulin spikes, low thyroid reserve or chronic inflammation can quietly affect cycle quality.",
@@ -436,8 +592,44 @@ export const SERVICES: ServiceItem[] = [
     heroLead:
       "Practical nutrition that supports hormone clearance, magnesium and iron replenishment, and smoother follicular and luteal transitions.",
     whoItIsFor: "PMS, painful cramps, heavy/scanty flow, late cycles & fatigue",
+    seoTitle: "Period & Hormone Balance Dietitian | PMS & Cycle Health Plan",
+    seoDescription:
+      "Ease PMS, period cramps, mood swings and irregular flow with cycle-aligned Tamil & Indian nutrition and daily follow-ups by Dietitian Sarath.",
+    keywords: [
+      "hormone balance dietitian online",
+      "PMS and period cramps diet",
+      "irregular periods Indian diet",
+      "cycle syncing nutrition India",
+      "women hormone nutritionist",
+    ],
+    symptoms: [
+      {
+        icon: "😣",
+        title: "Painful Cramps & Bloating",
+        description:
+          "Inflammatory foods and nutrient gaps heighten prostaglandin cramps and period-week water retention.",
+      },
+      {
+        icon: "🌙",
+        title: "PMS & Mood Swings",
+        description:
+          "Blood sugar dips before your period worsen irritability, headaches, anxiety and breast tenderness.",
+      },
+      {
+        icon: "📅",
+        title: "Unpredictable Flow",
+        description:
+          "Late cycles, spotting or heavy flow often improve when iron, magnesium and hormone clearance are supported.",
+      },
+      {
+        icon: "⚡",
+        title: "Cycle-Week Fatigue",
+        description:
+          "Adjusting carbs, iron and hydration across your cycle keeps afternoon energy steady.",
+      },
+    ],
     timeline: "2–3 menstrual cycles for calmer symptoms",
-    checkIns: "Weekly check-ins matched to cycle week",
+    checkIns: "Daily check-ins matched to your cycle phase",
     kitchenFocus: "Iron, magnesium, sesame, seeds, ginger & anti-inflammatory spices",
     overview: [
       "Painful cramps, pre-period sugar cravings, breast tenderness and mid-month energy crashes are signals — not something you simply have to put up with.",
@@ -526,8 +718,44 @@ export const SERVICES: ServiceItem[] = [
     heroLead:
       "Thoughtful midlife nutrition tailored for women in their 40s and 50s — calming hot flashes, supporting muscle mass and keeping energy high.",
     whoItIsFor: "Hot flashes, belly fat shift, joint stiffness, brain fog & poor sleep",
+    seoTitle: "Menopause & Perimenopause Dietitian | Hormone & Bone Health Plan",
+    seoDescription:
+      "Navigate perimenopause and menopause with Indian nutrition for hot flashes, belly fat, bone density, muscle strength and better sleep.",
+    keywords: [
+      "menopause dietitian online",
+      "perimenopause Indian diet plan",
+      "menopause belly fat nutrition",
+      "hot flashes diet India",
+      "bone health nutrition for women",
+    ],
+    symptoms: [
+      {
+        icon: "🔥",
+        title: "Hot Flashes & Night Sweats",
+        description:
+          "Stabilising blood sugar and reducing evening triggers helps calm sudden heat waves and broken sleep.",
+      },
+      {
+        icon: "⚖️",
+        title: "Midsection Weight Shift",
+        description:
+          "Declining oestrogen shifts fat storage to the waist unless protein and resistance habits are prioritised.",
+      },
+      {
+        icon: "🦴",
+        title: "Joint Stiffness & Bone Health",
+        description:
+          "Calcium, vitamin D and anti-inflammatory fats protect bone density and ease morning joint aches.",
+      },
+      {
+        icon: "🧠",
+        title: "Brain Fog & Tiredness",
+        description:
+          "Steady B-vitamins, omega-3s and hydration sharpen focus and lift afternoon energy dips.",
+      },
+    ],
     timeline: "8–12 weeks for sleep, energy & waist balance",
-    checkIns: "Weekly WhatsApp & call reviews",
+    checkIns: "Daily WhatsApp & call reviews",
     kitchenFocus: "Calcium, protein, phytoestrogens, moringa & ragi staples",
     overview: [
       "During perimenopause and menopause, declining oestrogen changes how your body stores fat, recovers from stress and protects bone density. Diets that worked at 28 suddenly stop working at 45.",
@@ -585,7 +813,7 @@ export const SERVICES: ServiceItem[] = [
       "Review of lipid profile, blood sugar, thyroid, vitamin D, calcium and B12",
       "Practical protein & calcium checklist for Indian vegetarian/non-veg kitchens",
       "Simple strength & mobility pairing tips for midlife vitality",
-      "Weekly WhatsApp check-ins and adjustments",
+      "Daily WhatsApp check-ins and adjustments",
     ],
     faqs: [
       {
@@ -616,8 +844,44 @@ export const SERVICES: ServiceItem[] = [
     heroLead:
       "Warm, traditional South Indian recovery wisdom blended with evidence-based clinical nutrition for new mothers — whether breastfeeding or rebuilding energy.",
     whoItIsFor: "New mothers (0–24 months postpartum), lactation, fatigue & gentle weight loss",
+    seoTitle: "Postpartum & Lactation Dietitian | Recovery & Gentle Fat Loss",
+    seoDescription:
+      "Nourish postpartum recovery, steady milk supply and gentle weight loss with practical Tamil & Indian home meals tailored for busy new mothers.",
+    keywords: [
+      "postpartum dietitian online",
+      "lactation nutritionist India",
+      "post delivery weight loss Indian diet",
+      "Tamil postpartum food plan",
+      "new mom recovery nutrition",
+    ],
+    symptoms: [
+      {
+        icon: "🤱",
+        title: "Post-Delivery Exhaustion",
+        description:
+          "Rebuilding iron, calcium and protein stores helps restore energy after normal or C-section delivery.",
+      },
+      {
+        icon: "🥛",
+        title: "Steady Lactation Support",
+        description:
+          "Nourishing traditional foods and hydration support breastmilk supply without excess ghee or sugar overload.",
+      },
+      {
+        icon: "⚖️",
+        title: "Gentle, Milk-Safe Fat Loss",
+        description:
+          "Gradual fat loss paced safely so your milk supply, hair and recovery stay protected.",
+      },
+      {
+        icon: "⏱️",
+        title: "Zero-Stress Mom Meals",
+        description:
+          "Quick 10-minute Indian meals and family-pot swaps designed for mothers caring for a newborn.",
+      },
+    ],
     timeline: "6–12 weeks for stamina, recovery & steady balance",
-    checkIns: "Flexible weekly WhatsApp check-ins for busy new moms",
+    checkIns: "Flexible daily WhatsApp check-ins for busy new moms",
     kitchenFocus: "Easy-digest proteins, warm rasam, dal, methi, nuts & iron",
     overview: [
       "Between broken sleep and feeding schedules, new mothers are often pushed toward either heavy ghee-laden sweets all day or sudden crash dieting to drop baby weight.",
@@ -706,8 +970,44 @@ export const SERVICES: ServiceItem[] = [
     heroLead:
       "Ideal when you don’t want a strict medical diet — just an evidence-based, Tamil-friendly rhythm for digestion, hair/skin health, immunity and lifelong wellbeing.",
     whoItIsFor: "Fatigue, bloating, hair fall, busy professionals & preventive care",
+    seoTitle: "Women’s Wellness Dietitian Online | Energy, Gut & Hair Nutrition",
+    seoDescription:
+      "Fix daily fatigue, bloating, hair fall and nutrient gaps with practical Indian & Tamil home-food plans and daily follow-ups by Dietitian Sarath.",
+    keywords: [
+      "women wellness dietitian online",
+      "nutritionist for hair fall and fatigue",
+      "gut health Indian diet plan",
+      "working women diet chart India",
+      "preventive clinical nutrition",
+    ],
+    symptoms: [
+      {
+        icon: "🔋",
+        title: "Constant Tiredness",
+        description:
+          "Waking up drained despite 7–8 hours of sleep often points to low iron, B12 or skipped morning protein.",
+      },
+      {
+        icon: "🌿",
+        title: "Bloating & Acidity",
+        description:
+          "Long gaps between meals and heavy dinners trigger evening gas, reflux and sluggish digestion.",
+      },
+      {
+        icon: "💇‍♀️",
+        title: "Hair Fall & Dull Skin",
+        description:
+          "Targeted protein, ferritin and vitamin D nutrition strengthens hair and restores skin glow.",
+      },
+      {
+        icon: "💼",
+        title: "Busy Workday Habits",
+        description:
+          "Simple tiffin, office-snack and meal-timing routines that fit seamlessly into packed schedules.",
+      },
+    ],
     timeline: "4–8 weeks to lock in effortless habits",
-    checkIns: "Weekly habit review & seasonal meal ideas",
+    checkIns: "Daily habit review & seasonal meal ideas",
     kitchenFocus: "Balanced home tiffins, chaas, millets, greens & hydration",
     overview: [
       "Good nutrition isn’t only for managing a diagnosis. Many women reach out because they feel sleepy after lunch, struggle with acidity and bloating, notice hair thinning or simply skip meals during busy workdays.",
@@ -765,7 +1065,7 @@ export const SERVICES: ServiceItem[] = [
       "Full lifestyle & eating-rhythm audit across weekdays and weekends",
       "Simple 15-minute Tamil & Indian meal and tiffin ideas",
       "Micronutrient check for vitamin D, B12, iron and calcium",
-      "Weekly WhatsApp accountability to keep habits effortless",
+      "Daily WhatsApp accountability to keep habits effortless",
     ],
     faqs: [
       {

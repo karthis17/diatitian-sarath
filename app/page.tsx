@@ -12,10 +12,12 @@ const PLANS = [
   {
     name: "1 Month Plan",
     duration: "1 month · to get started",
+    comparePrice: "₹12,499",
     price: "₹9,999",
+    discount: "20% off",
     features: [
       "Personalised clinical diet chart",
-      "Weekly follow-up check-ins",
+      "Daily follow-up check-ins",
       "Direct WhatsApp chat support",
       "Tamil & Indian meal swap options",
     ],
@@ -24,11 +26,13 @@ const PLANS = [
   {
     name: "2 Months Plan",
     duration: "2 months · steady hormone & fat-loss momentum",
+    comparePrice: "₹18,749",
     price: "₹14,999",
+    discount: "20% off",
     tag: "Most chosen",
     features: [
       "Personalised clinical diet chart",
-      "Weekly follow-up review calls",
+      "Daily follow-up review calls",
       "Direct WhatsApp support",
       "Blood report evaluation & plan updates",
       "Eating-out & travel guidance",
@@ -38,10 +42,12 @@ const PLANS = [
   {
     name: "3 Months Plan",
     duration: "3 months · complete transformation",
+    comparePrice: "₹31,249",
     price: "₹24,999",
+    discount: "20% off",
     features: [
       "Personalised clinical diet chart",
-      "Weekly follow-up review calls",
+      "Daily follow-up review calls",
       "Plan reviewed against new lab reports",
       "Priority WhatsApp support",
       "Long-term maintenance transition",
@@ -88,7 +94,7 @@ export default function HomePage() {
             </p>
             <div className="actions">
               <a className="btn btn-primary" href="#book">
-                Book a Free Consultation
+                Book a Consultation
               </a>
               <a
                 className="btn btn-ghost"
@@ -130,7 +136,7 @@ export default function HomePage() {
               </p>
               <p>
                 Every plan is backed by clinical training (
-                {SITE_CONTACT.credential}) and adjusted each week as your body
+                {SITE_CONTACT.credential}) and adjusted daily as your body
                 responds — evidence-based, practical and Tamil-friendly.
               </p>
               <p className="sign" translate="no">
@@ -161,7 +167,10 @@ export default function HomePage() {
             <ol className="steps">
               <li>
                 <h3>Consultation</h3>
-                <p>Share your history, lab reports and goals in a relaxed call.</p>
+                <p>
+                  Share your history, lab reports and goals via phone call
+                  (₹800) or WhatsApp chat (₹500).
+                </p>
               </li>
               <li>
                 <h3>Personalised plan</h3>
@@ -171,9 +180,9 @@ export default function HomePage() {
                 </p>
               </li>
               <li>
-                <h3>Weekly follow-ups</h3>
+                <h3>Daily follow-ups</h3>
                 <p>
-                  Check in every week so the plan adjusts as your body responds.
+                  Check in every day so the plan adjusts as your body responds.
                 </p>
               </li>
               <li>
@@ -192,8 +201,8 @@ export default function HomePage() {
             <div className="head">
               <h2>Choose the pace that suits you</h2>
               <p className="lead">
-                Every online program includes a personalised diet chart, weekly
-                reviews and WhatsApp support.
+                Every online program includes a personalised diet chart, daily
+                follow-ups and WhatsApp support.
               </p>
             </div>
             <div className="plan-grid">
@@ -205,7 +214,16 @@ export default function HomePage() {
                   {plan.tag ? <span className="tag">{plan.tag}</span> : null}
                   <h3>{plan.name}</h3>
                   <p className="for">{plan.duration}</p>
-                  <div className="price">{plan.price}</div>
+                  <div className="price-row">
+                    <span className="price">{plan.price}</span>
+                    <s
+                      className="price-compare"
+                      aria-label={`Regular price ${plan.comparePrice}`}
+                    >
+                      {plan.comparePrice}
+                    </s>
+                    <span className="price-save">{plan.discount}</span>
+                  </div>
                   <ul>
                     {plan.features.map((feature) => (
                       <li key={feature}>{feature}</li>
@@ -247,7 +265,7 @@ export default function HomePage() {
               </article>
               <article className="story">
                 <q>
-                  With simple Tamil-friendly swaps and weekly check-ins, my
+                  With simple Tamil-friendly swaps and daily check-ins, my
                   thyroid fatigue eased and I lost 6 kg steadily without feeling
                   weak.
                 </q>
@@ -281,8 +299,9 @@ export default function HomePage() {
               <details>
                 <summary>How do consultations happen?</summary>
                 <p>
-                  Everything is online. We talk by call, and you can message me
-                  on WhatsApp between sessions.
+                  Everything is online. You can book a Phone Call Consultation
+                  (₹800) or a WhatsApp Chat Consultation (₹500) to review your
+                  history, lab reports and goals.
                 </p>
               </details>
               <details>

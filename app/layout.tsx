@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Young_Serif } from "next/font/google";
+import { SITE_CONTACT, SITE_URL } from "@/lib/services";
 import "./globals.css";
 
 const youngSerif = Young_Serif({
@@ -15,19 +16,32 @@ const figtree = Figtree({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#fffbfc",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Dietitian Sarath – Clinical Dietitian & Nutrition Expert",
-    template: "%s | Dietitian Sarath",
+    default: `${SITE_CONTACT.brand} – ${SITE_CONTACT.title}`,
+    template: `%s | ${SITE_CONTACT.brand}`,
   },
   description:
     "Evidence-based, practical and Tamil-friendly online nutrition programs by Dietitian Sarath (MSc Clinical Nutrition) for weight loss, PCOS/PCOD, thyroid, fertility, hormone balance, menopause, postpartum recovery and women’s wellness.",
+  openGraph: {
+    type: "website",
+    siteName: SITE_CONTACT.brand,
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

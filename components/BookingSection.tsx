@@ -10,7 +10,7 @@ interface BookingSectionProps {
 export function BookingSection({
   defaultProgram,
   heading = "Ready to feel better in your own body?",
-  description = "Book a free consultation. Tell me what you’re dealing with and we’ll work out the right plan together.",
+  description = "Book a Phone Call Consultation (₹800) or WhatsApp Chat Consultation (₹500). Tell me what you’re dealing with and we’ll work out the right plan together.",
 }: BookingSectionProps) {
   return (
     <section className="book" id="book">
@@ -20,6 +20,16 @@ export function BookingSection({
           <p className="lead" style={{ marginTop: "1rem" }}>
             {description}
           </p>
+          <div className="consult-rates" aria-label="Consultation fees">
+            <div className="consult-rate">
+              <span>Phone Call Consultation</span>
+              <strong>₹800</strong>
+            </div>
+            <div className="consult-rate">
+              <span>WhatsApp Chat Consultation</span>
+              <strong>₹500</strong>
+            </div>
+          </div>
           <a
             className="btn wa"
             href={SITE_CONTACT.whatsappPrimaryUrl}

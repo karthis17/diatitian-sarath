@@ -127,7 +127,7 @@ export function SiteHeader({ bookHref = "/#book" }: SiteHeaderProps) {
                   href={bookHref}
                   onClick={() => setMenuOpen(false)}
                 >
-                  Book a Free Consultation
+                  Book a Consultation
                 </a>
                 <a
                   className="btn btn-ghost"

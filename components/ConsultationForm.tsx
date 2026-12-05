@@ -12,6 +12,11 @@ interface FieldErrors {
   phone?: string;
 }
 
+const CONSULTATION_TYPES = [
+  "Phone Call Consultation — ₹800",
+  "WhatsApp Chat Consultation — ₹500",
+] as const;
+
 export function ConsultationForm({
   defaultProgram = SERVICES[0].title,
 }: ConsultationFormProps) {
@@ -21,6 +26,7 @@ export function ConsultationForm({
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [consultType, setConsultType] = useState<string>(CONSULTATION_TYPES[0]);
   const [goal, setGoal] = useState(defaultProgram);
   const [bestTime, setBestTime] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -57,12 +63,12 @@ export function ConsultationForm({
   }
 
   const prefilledWhatsapp = `${SITE_CONTACT.whatsappPrimaryUrl}?text=${encodeURIComponent(
-    `Hi Sarath, I'm ${name.trim() || "interested in a consultation"} (${phone.trim() || "WhatsApp"}). I'd like help with ${goal}.${bestTime.trim() ? ` Best time to call: ${bestTime.trim()}.` : ""}`
+    `Hi Sarath, I'm ${name.trim() || "interested in a consultation"} (${phone.trim() || "WhatsApp"}). I'd like to book a ${consultType} for ${goal}.${bestTime.trim() ? ` Best time to reach me: ${bestTime.trim()}.` : ""}`
   )}`;
 
   return (
     <form className="booking-form" onSubmit={handleSubmit} noValidate>
-      <h3>Book your free consultation</h3>
+      <h3>Book your consultation</h3>
 
       <label htmlFor={`${formId}-name`}>
         Your name
@@ -116,6 +122,22 @@ export function ConsultationForm({
         )}
       </label>
 
+      <label htmlFor={`${formId}-type`}>
+        Consultation type
+        <select
+          id={`${formId}-type`}
+          name="consultType"
+          value={consultType}
+          onChange={(e) => setConsultType(e.target.value)}
+        >
+          {CONSULTATION_TYPES.map((type) => (
+            <option key={type} value={type}>
+              {type}
+            </option>
+          ))}
+        </select>
+      </label>
+
       <label htmlFor={`${formId}-goal`}>
         What would you like help with?
         <select
@@ -145,7 +167,7 @@ export function ConsultationForm({
       </label>
 
       <button className="btn btn-primary" type="submit" disabled={submitted}>
-        {submitted ? "Request Received" : "Request My Free Call"}
+        {submitted ? "Request Received" : "Request Consultation"}
       </button>
 
       {submitted && (

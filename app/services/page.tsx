@@ -32,7 +32,7 @@ export default function ServicesIndexPage() {
             <h1>Programs built around your kitchen and your health</h1>
             <p className="lead">
               Choose a service below to see how we structure meals, lab review,
-              a sample day of Indian home food and weekly WhatsApp check-ins.
+              a sample day of Indian home food and daily WhatsApp check-ins.
             </p>
           </div>
 
