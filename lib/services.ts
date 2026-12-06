@@ -1080,6 +1080,264 @@ export const SERVICES: ServiceItem[] = [
       },
     ],
   },
+  {
+    slug: "fatty-liver",
+    title: "Fatty Liver & Metabolic Care",
+    shortDescription:
+      "Reverse Grade 1–2 fatty liver and calm triglycerides with everyday Tamil & Indian home meals.",
+    image: weightLossImg,
+    imageAlt:
+      "Wholesome Indian home-cooked meal bowl with fibre-rich vegetables, sprouts and protein for fatty liver recovery",
+    icon: "🌿",
+    tone: "mint",
+    eyebrow: "Liver & Lipid Health · Clinical Nutrition",
+    heroTitle:
+      "Support liver recovery and lower triglycerides without extreme fasting.",
+    heroLead:
+      "Targeted Tamil & Indian home-food planning that reduces hepatic fat, improves insulin sensitivity and eases bloating, fatigue and elevated SGPT/SGOT.",
+    whoItIsFor:
+      "Grade 1 & Grade 2 fatty liver (MASLD/NAFLD), high triglycerides & central weight",
+    timeline: "Measurable scan & liver-enzyme improvements in 8–12 weeks",
+    checkIns: "Daily WhatsApp & call check-ins",
+    kitchenFocus:
+      "Low-refined-carb swaps, anti-inflammatory spices & steady protein",
+    seoTitle:
+      "Fatty Liver Dietitian Online | Tamil & Indian Diet Plan for NAFLD",
+    seoDescription:
+      "Reverse Grade 1–2 fatty liver with Dietitian Sarath (MSc Clinical Nutrition). Practical Tamil & Indian home-food nutrition with daily WhatsApp follow-ups.",
+    keywords: [
+      "fatty liver dietitian online",
+      "Tamil fatty liver diet plan",
+      "NAFLD Indian diet chart",
+      "reduce SGPT SGOT naturally",
+      "high triglycerides nutritionist",
+    ],
+    symptoms: [
+      {
+        icon: "🩺",
+        title: "Grade 1 or 2 Fatty Liver",
+        description:
+          "Ultrasound findings or elevated SGPT/SGOT enzymes driven by visceral fat and insulin resistance.",
+      },
+      {
+        icon: "📈",
+        title: "High Triglycerides & Cholesterol",
+        description:
+          "Refined carbs, late dinners and sugary beverages quietly push triglycerides up even on vegetarian diets.",
+      },
+      {
+        icon: "😮‍💨",
+        title: "Post-Meal Heaviness & Fatigue",
+        description:
+          "Sluggish digestion, right-side fullness and afternoon tiredness from overloaded liver metabolism.",
+      },
+      {
+        icon: "⚖️",
+        title: "Central Belly Weight",
+        description:
+          "Stubborn midsection fat linked to sedentary desk work, stress and irregular meal timings.",
+      },
+    ],
+    overview: [
+      "Fatty liver rarely comes from eating dietary fat alone — it is most often driven by excess refined carbohydrates, hidden sugars, irregular meal timings and insulin resistance.",
+      "We structure balanced, liver-friendly Tamil & Indian meals with controlled portions of rice or millets, adequate protein, bitter and green vegetables, and early light dinners so your liver can clear stored fat steadily.",
+    ],
+    pillars: [
+      {
+        title: "Refined-carb & fructose reset",
+        description:
+          "Practical swaps for white rice overload, bakery snacks, fruit juices and sweetened tea/coffee without feeling deprived.",
+      },
+      {
+        title: "Liver-supportive protein & fibre",
+        description:
+          "Pairing dal, paneer, curd, eggs or lean fish with high-fibre poriyal and keerai to reduce liver fat accumulation.",
+      },
+      {
+        title: "Triglyceride & SGPT/SGOT tracking",
+        description:
+          "Plan adjustments aligned with your ultrasound, lipid profile, fasting insulin and liver function tests.",
+      },
+      {
+        title: "Early dinner & gut rhythm",
+        description:
+          "Gentle evening meal timing and hydration habits that reduce overnight metabolic load.",
+      },
+    ],
+    sampleDay: [
+      {
+        time: "Breakfast",
+        title: "Light, high-fibre start",
+        details:
+          "2 ragi or moong-dal adai with pudina chutney and 1 boiled egg or sprouted green gram.",
+      },
+      {
+        time: "Lunch",
+        title: "Liver-friendly Tamil plate",
+        details:
+          "Measured hand-pounded or parboiled rice with keerai kootu, cluster beans poriyal and grilled fish/paneer.",
+      },
+      {
+        time: "Evening",
+        title: "Antioxidant refresher",
+        details:
+          "Unsweetened green tea or spiced buttermilk with a handful of soaked walnuts and guava.",
+      },
+      {
+        time: "Dinner",
+        title: "Early, low-load meal",
+        details:
+          "2 phulkas or vegetable soup with bottle-gourd sambar and sauteed tofu/mushroom before 8 pm.",
+      },
+    ],
+    included: [
+      "Detailed review of LFT (SGPT/SGOT), lipid profile, ultrasound & fasting insulin",
+      "Weekly Tamil & Indian home-food meal structure with oil & portion guidance",
+      "Clear eating-out, festival and travel swaps to protect liver progress",
+      "Daily WhatsApp follow-ups to keep meal timings and cravings on track",
+    ],
+    faqs: [
+      {
+        question: "Can Grade 1 or Grade 2 fatty liver be reversed with diet?",
+        answer:
+          "Yes, in many cases early-stage non-alcoholic fatty liver responds very well to steady 5–7% weight loss, reduced refined carbs/sugars and consistent protein and fibre intake.",
+      },
+      {
+        question: "Do I have to stop eating rice completely for fatty liver?",
+        answer:
+          "No. We right-size rice portions, pair them with plenty of vegetables and protein, and balance them with millets or chapati depending on your blood markers.",
+      },
+    ],
+  },
+  {
+    slug: "diabetes-care",
+    title: "Diabetes & Blood Sugar Care",
+    shortDescription:
+      "Steady HbA1c, fasting sugar and post-meal energy with smart Tamil & Indian food pairings.",
+    image: thyroidImg,
+    imageAlt:
+      "Balanced South Indian blood-sugar-friendly meal plate with fibre-rich vegetables, protein and whole-grain staples",
+    icon: "🩸",
+    tone: "sky",
+    eyebrow: "Glycaemic Balance · Type 2 & Prediabetes",
+    heroTitle:
+      "Keep blood sugars steady and lower HbA1c without giving up home food.",
+    heroLead:
+      "Evidence-based medical nutrition therapy for Type 2 diabetes, prediabetes and insulin resistance — built around smart carb-protein-fibre pairing and daily follow-ups.",
+    whoItIsFor:
+      "Type 2 diabetes, prediabetes, borderline HbA1c & post-meal sugar spikes",
+    timeline: "Steadier daily readings in 2–4 weeks; HbA1c review at 3 months",
+    checkIns: "Daily WhatsApp & call check-ins",
+    kitchenFocus:
+      "Low-GI Tamil staples, carb sequencing & balanced evening snacks",
+    seoTitle:
+      "Diabetes Dietitian Online | Tamil & Indian Diet Plan for Blood Sugar & HbA1c",
+    seoDescription:
+      "Manage Type 2 diabetes and prediabetes with Dietitian Sarath (MSc Clinical Nutrition). Practical Tamil & Indian home-food plans to steady HbA1c and energy.",
+    keywords: [
+      "diabetes dietitian online",
+      "Tamil diabetic diet plan",
+      "Indian diet chart for HbA1c",
+      "prediabetes nutritionist India",
+      "blood sugar control home food",
+    ],
+    symptoms: [
+      {
+        icon: "📊",
+        title: "High Fasting or HbA1c",
+        description:
+          "Elevated morning sugars or rising HbA1c despite cutting out sweets and trying smaller portions.",
+      },
+      {
+        icon: "😴",
+        title: "Post-Lunch Sugar Crashes",
+        description:
+          "Heavy sleepiness after rice-based lunches followed by intense 4 pm hunger and irritability.",
+      },
+      {
+        icon: "🌙",
+        title: "Late-Night Cravings & Dawn Spikes",
+        description:
+          "Unbalanced dinners or skipped evening snacks triggering overnight glucose swings.",
+      },
+      {
+        icon: "💊",
+        title: "Medication-Aligned Meal Timing",
+        description:
+          "Needing predictable carb distribution that works safely alongside your doctor’s prescribed medicines.",
+      },
+    ],
+    overview: [
+      "Managing diabetes doesn’t mean eating bland, boiled food or living in fear of every grain of rice or fruit.",
+      "By changing food order (fibre and protein before carbs), balancing South Indian breakfasts like idli or dosa with sambar and egg/paneer, and timing snacks properly, we flatten post-meal glucose spikes and support steady HbA1c reduction.",
+    ],
+    pillars: [
+      {
+        title: "Smart carb & fibre sequencing",
+        description:
+          "Starting meals with salad or poriyal and protein so glucose enters your bloodstream gradually.",
+      },
+      {
+        title: "Low-GI South Indian staples",
+        description:
+          "Using millets, hand-pounded rice, pesarattu, sundal and dal-rich batters in realistic family portions.",
+      },
+      {
+        title: "Doctor & medication alignment",
+        description:
+          "Meal timings structured safely around your prescribed oral medications or insulin, avoiding low-sugar dips.",
+      },
+      {
+        title: "Real-world sugar logging",
+        description:
+          "Reviewing fasting and post-prandial readings on WhatsApp so we fine-tune meals that spike you.",
+      },
+    ],
+    sampleDay: [
+      {
+        time: "Breakfast",
+        title: "Glycaemic-steady morning",
+        details:
+          "2 pesarattu or millet dosas with thick vegetable sambar and 1 boiled egg or 50 g paneer bhurji.",
+      },
+      {
+        time: "Lunch",
+        title: "Balanced carb-controlled plate",
+        details:
+          "Cucumber-carrot salad first, then 1 cup parboiled/red rice with dal, ladies-finger poriyal and curd.",
+      },
+      {
+        time: "Evening",
+        title: "Spike-free snack",
+        details:
+          "Roasted chana or black-chana sundal with unsweetened filter coffee/tea and 1 small guava.",
+      },
+      {
+        time: "Dinner",
+        title: "Light, overnight-steady meal",
+        details:
+          "2 multigrain chapatis or vegetable ragi upma with ridge-gourd kootu and grilled tofu/chicken.",
+      },
+    ],
+    included: [
+      "Review of HbA1c, fasting/PP blood sugar, lipid profile & kidney markers",
+      "Customised Tamil & Indian diabetic meal chart with fruit & snack rules",
+      "Glucose-friendly eating-out, travel and festival guidance",
+      "Daily WhatsApp check-ins to adjust meals based on your sugar readings",
+    ],
+    faqs: [
+      {
+        question: "Will I have to stop eating idli, dosa or rice?",
+        answer:
+          "No. We teach you how to pair idli, dosa or measured rice with fibre and protein so your blood sugar stays steady without giving up traditional meals.",
+      },
+      {
+        question: "Can I eat fruits if I have diabetes or prediabetes?",
+        answer:
+          "Yes, whole low-to-moderate GI fruits like guava, apple, papaya and berries can be included in the right portion and timing — paired with nuts or seeds rather than as juice.",
+      },
+    ],
+  },
 ];
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {

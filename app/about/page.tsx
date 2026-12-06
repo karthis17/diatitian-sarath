@@ -363,7 +363,7 @@ export default function AboutPage() {
               </div>
               <div className="ab-actions">
                 <Link className="btn btn-primary" href="/services">
-                  Explore all 8 programs
+                  Explore all 10 programs
                 </Link>
               </div>
             </div>

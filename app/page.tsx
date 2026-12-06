@@ -88,7 +88,7 @@ export default function HomePage() {
             <div className="head">
               <h2>Care for what you’re dealing with</h2>
               <p className="lead">
-                Explore all 8 online nutrition programs below. Open any service
+                Explore all 10 online nutrition programs below. Open any service
                 page for details, or we’ll fine-tune it together on your call.
               </p>
             </div>
