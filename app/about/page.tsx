@@ -141,7 +141,7 @@ const FAQS: readonly FaqItem[] = [
   {
     question: "How much does a consultation cost?",
     answer:
-      "A 1-on-1 Phone Call Consultation is ₹800 and a WhatsApp Chat Consultation is ₹500. One-, two- and three-month programs include a personalised diet chart, daily follow-ups and 20% package savings.",
+      "A 1-on-1 Phone Call Consultation is ₹800 and a WhatsApp Chat Consultation is ₹500. One-, two- and three-month programs include a personalised diet chart, daily follow-ups and 50% package savings.",
   },
   {
     question: "Can I consult online if I live outside Tamil Nadu or India?",
@@ -417,7 +417,7 @@ export default function AboutPage() {
               </h2>
               <p className="ab-justify">
                 Every 1, 2 and 3-month program includes a personalised Tamil
-                &amp; Indian diet chart, daily follow-ups and 20% package
+                &amp; Indian diet chart, daily follow-ups and 50% package
                 savings.
               </p>
               <div className="ab-actions">
@@ -425,7 +425,7 @@ export default function AboutPage() {
                   Book now
                 </a>
                 <Link className="btn btn-ghost" href="/plans">
-                  Compare plans (20% off)
+                  Compare plans (50% off)
                 </Link>
               </div>
             </div>

@@ -30,6 +30,7 @@ export interface BreadcrumbItem {
 }
 
 
+
 export const PLANS: readonly PlanItem[] = [
   {
     name: "1 Month Plan",
@@ -77,7 +78,6 @@ export const PLANS: readonly PlanItem[] = [
     featured: false,
   },
 ];
-]
 
 export const CLIENT_STORIES: readonly ClientStory[] = [
   {

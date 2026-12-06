@@ -88,7 +88,7 @@ export default function StoriesPage() {
                 WhatsApp follow-ups
               </div>
               <div>
-                <strong>20% Off</strong>
+                <strong>50% Off</strong>
                 1, 2 &amp; 3-month plans
               </div>
             </div>

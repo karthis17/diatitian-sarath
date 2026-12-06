@@ -10,9 +10,9 @@ import { buildBreadcrumbJsonLd } from "@/lib/content";
 import { SITE_CONTACT, SITE_URL } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: "Nutrition Plans & Pricing | 20% Off 1, 2 & 3-Month Programs",
+  title: "Nutrition Plans & Pricing | 50% Off 1, 2 & 3-Month Programs",
   description:
-    "Compare 1, 2 and 3-month online clinical nutrition plans by Dietitian Sarath (MSc Clinical Nutrition, 12+ years experience). Includes personalised diet charts, daily follow-ups and 20% off.",
+    "Compare 1, 2 and 3-month online clinical nutrition plans by Dietitian Sarath (MSc Clinical Nutrition, 12+ years experience). Includes personalised diet charts, daily follow-ups and 50% off.",
   keywords: [
     "dietitian consultation fees India",
     "online nutrition plan pricing",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Nutrition Plans & Pricing | Dietitian Sarath",
     description:
-      "Compare 1, 2 and 3-month Tamil & Indian home-food nutrition plans with daily WhatsApp follow-ups and 20% savings.",
+      "Compare 1, 2 and 3-month Tamil & Indian home-food nutrition plans with daily WhatsApp follow-ups and 50% savings.",
     url: `${SITE_URL}/plans`,
     type: "website",
   },
@@ -112,7 +112,7 @@ export default function PlansPage() {
 
           <div className="head">
             <span className="hello" style={{ justifySelf: "start" }}>
-              20% Off All Programs · Daily Follow-Ups Included
+              50% Off All Programs · Daily Follow-Ups Included
             </span>
             <h1 id="plans-hero-heading">
               Choose the nutrition plan that suits your pace
