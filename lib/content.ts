@@ -133,6 +133,21 @@ export const HOME_FAQS: readonly FaqItem[] = [
     answer:
       "Rarely. We adjust portions, timing and pairings first, so you can keep the foods that matter to you.",
   },
+  {
+    question: "Do you give diet plans for vegetarians?",
+    answer:
+      "Yes. Every plan is built around everyday Tamil and Indian home food from your own kitchen — including vegetarian staples like idli, dosa, rice, sambar, dal, poriyal, sprouts, curd, paneer, sundal and chapati, with practical protein pairings.",
+  },
+  {
+    question: "Can I consult from abroad?",
+    answer:
+      "Yes. All consultations and programs are 100% online. Clients across India and abroad can book a Phone Call or WhatsApp Chat Consultation and receive personalised diet charts and daily WhatsApp follow-ups across time zones.",
+  },
+  {
+    question: "What is the difference between the phone and WhatsApp consultation?",
+    answer:
+      "A Phone Call Consultation (₹800) is a 1-on-1 voice call where we discuss your medical history, lab reports, routine and goals in detail. A WhatsApp Chat Consultation (₹500) covers the same review of your history, lab reports and goals over WhatsApp messages — ideal if you prefer texting or are consulting from abroad.",
+  },
 ];
 
 export const PHONE_TEL_HREF = `tel:${SITE_CONTACT.phonePrimaryDisplay.replace(/\s+/g, "")}`;

@@ -269,10 +269,7 @@ export default function AboutPage() {
                 sizes="(max-width: 899px) 92vw, 440px"
               />
             </div>
-            <div className="ab-badge">
-              <strong>NASM</strong>
-              <span>Certified Nutrition Coach</span>
-            </div>
+
           </div>
         </section>
 

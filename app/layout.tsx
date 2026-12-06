@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Young_Serif } from "next/font/google";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { SITE_CONTACT, SITE_URL } from "@/lib/services";
 import "./globals.css";
 
@@ -50,7 +51,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${youngSerif.variable} ${figtree.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <ScrollToTop />
+        {children}
+      </body>
     </html>
   );
 }

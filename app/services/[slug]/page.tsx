@@ -335,18 +335,7 @@ export default async function ServiceDetailPage({
           </Reveal>
         </section>
 
-        <section
-          className="plans"
-          aria-labelledby="service-other-heading"
-        >
-          <Reveal className="wrap">
-            <div className="head">
-              <h2 id="service-other-heading">Explore other nutrition programs</h2>
-            </div>
-            <ServiceGrid items={otherServices} ctaLabel="View Program" />
-          </Reveal>
-        </section>
-
+ 
         <BookingSection
           defaultProgram={service.title}
           heading={`Start your ${service.title} plan`}
