@@ -89,8 +89,8 @@ export default function HomePage() {
             <p className="lead">
               Evidence-based, practical and Tamil-friendly online nutrition
               programs by <span translate="no">Dietitian Sarath</span> (
-              {SITE_CONTACT.credential}) for weight loss, PCOS/PCOD, thyroid,
-              fertility and women’s wellness.
+              {SITE_CONTACT.credential}, 12+ years experience) for weight loss,
+              PCOS/PCOD, thyroid, fertility and women’s wellness.
             </p>
             <div className="actions">
               <a className="btn btn-primary" href="#book">
@@ -135,9 +135,9 @@ export default function HomePage() {
                 from your own kitchen.
               </p>
               <p>
-                Every plan is backed by clinical training (
-                {SITE_CONTACT.credential}) and adjusted daily as your body
-                responds — evidence-based, practical and Tamil-friendly.
+                Every plan is backed by 12+ years of clinical experience and
+                training ({SITE_CONTACT.credential}) and adjusted daily as your
+                body responds — evidence-based, practical and Tamil-friendly.
               </p>
               <p className="sign" translate="no">
                 – Dietitian Sarath

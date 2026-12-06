@@ -9,14 +9,14 @@ interface SiteHeaderProps {
 }
 
 const NAV_LINKS = [
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "/services", label: "Programs" },
-  { href: "/#plans", label: "Plans" },
-  { href: "/#stories", label: "Stories" },
-  { href: "/#faq", label: "Questions" },
+  { href: "/plans", label: "Plans" },
+  { href: "/stories", label: "Stories" },
+  { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader({ bookHref = "/#book" }: SiteHeaderProps) {
+export function SiteHeader({ bookHref = "/contact#book" }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {

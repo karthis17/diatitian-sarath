@@ -171,7 +171,6 @@ export default async function ServiceDetailPage({
             </nav>
 
             <span className="hello">
-              <b aria-hidden="true">{service.icon}</b>
               {service.eyebrow}
             </span>
             <h1 id="service-hero-heading">{service.heroTitle}</h1>
@@ -336,7 +335,7 @@ export default async function ServiceDetailPage({
                 ))}
               </ul>
               <div style={{ marginTop: "0.5rem" }}>
-                <Link className="btn btn-ghost" href="/#plans">
+                <Link className="btn btn-ghost" href="/plans">
                   Compare 1, 2 &amp; 3-Month Plans
                 </Link>
               </div>

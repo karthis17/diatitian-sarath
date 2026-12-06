@@ -35,11 +35,11 @@ export function SiteFooter() {
 
         <div>
           <h2>Explore</h2>
-          <Link href="/#about">About</Link>
+          <Link href="/about">About</Link>
           <Link href="/services">All Programs</Link>
-          <Link href="/#stories">Success Stories</Link>
-          <Link href="/#faq">Questions</Link>
-          <Link href="/#book">Book a Call</Link>
+          <Link href="/plans">Plans &amp; Pricing</Link>
+          <Link href="/stories">Success Stories</Link>
+          <Link href="/contact">Contact &amp; Book Now</Link>
         </div>
 
         <div>

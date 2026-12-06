@@ -26,7 +26,6 @@ export default function ServicesIndexPage() {
 
           <div className="head">
             <span className="hello" style={{ justifySelf: "start" }}>
-              <b aria-hidden="true">🌿</b>
               Personalised clinical nutrition
             </span>
             <h1>Programs built around your kitchen and your health</h1>
