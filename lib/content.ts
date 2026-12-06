@@ -29,13 +29,14 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
+
 export const PLANS: readonly PlanItem[] = [
   {
     name: "1 Month Plan",
     duration: "1 month · to get started",
-    comparePrice: "₹12,499",
+    comparePrice: "₹19,998",
     price: "₹9,999",
-    discount: "20% off",
+    discount: "50% off",
     features: [
       "Personalised clinical diet chart",
       "Daily follow-up check-ins",
@@ -47,9 +48,9 @@ export const PLANS: readonly PlanItem[] = [
   {
     name: "2 Months Plan",
     duration: "2 months · steady hormone & fat-loss momentum",
-    comparePrice: "₹18,749",
+    comparePrice: "₹29,998",
     price: "₹14,999",
-    discount: "20% off",
+    discount: "50% off",
     tag: "Most chosen",
     features: [
       "Personalised clinical diet chart",
@@ -63,9 +64,9 @@ export const PLANS: readonly PlanItem[] = [
   {
     name: "3 Months Plan",
     duration: "3 months · complete transformation",
-    comparePrice: "₹31,249",
+    comparePrice: "₹49,998",
     price: "₹24,999",
-    discount: "20% off",
+    discount: "50% off",
     features: [
       "Personalised clinical diet chart",
       "Daily follow-up review calls",
@@ -76,6 +77,7 @@ export const PLANS: readonly PlanItem[] = [
     featured: false,
   },
 ];
+]
 
 export const CLIENT_STORIES: readonly ClientStory[] = [
   {

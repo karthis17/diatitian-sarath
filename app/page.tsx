@@ -5,11 +5,12 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BookingSection } from "@/components/BookingSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { VideoIntroBlock } from "@/components/VideoIntroBlock";
+import { ReviewReels } from "@/components/ReviewReels";
 import { FloatingCtas } from "@/components/FloatingCtas";
 // Optional before/after lab result card — import and render only when you have real, verified lab numbers:
 // import { ResultCard } from "@/components/ResultCard";
-import { CLIENT_STORIES, HOME_FAQS, PLANS } from "@/lib/content";
+import { HOME_FAQS, PLANS } from "@/lib/content";
+import { HOME_REVIEW_MEDIA } from "@/lib/reviews";
 import { SERVICES, SITE_CONTACT, SITE_URL } from "@/lib/services";
 import sarathHero from "@/public/images/sarath-hero.jpg";
 import plumKitchenImg from "@/public/images/services/pcod-pcos.jpg";
@@ -144,31 +145,7 @@ const PROCESS_STEPS = [
   },
 ] as const;
 
-const PLACEHOLDER_STORIES = [
-  {
-    id: "placeholder-1",
-    quote:
-      "Replace with real testimonial — share how daily WhatsApp check-ins and home meals helped this client.",
-    result: "Placeholder result",
-    initial: "R",
-    name: "Replace with client name",
-    program: "Replace with program name",
-  },
-  {
-    id: "placeholder-2",
-    quote:
-      "Replace with real testimonial — add a verified client quote about their experience and consistency.",
-    result: "Placeholder result",
-    initial: "R",
-    name: "Replace with client name",
-    program: "Replace with program name",
-  },
-] as const;
-
 export default function HomePage() {
-  const heroStory = CLIENT_STORIES[0];
-  const featuredStories = CLIENT_STORIES.slice(0, 2);
-
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -444,60 +421,19 @@ export default function HomePage() {
           <div className="wrap">
             <div className="hm-head">
               <h2>Real people, real progress</h2>
-              <p className="lead hm-body-copy">
-                Client stories from home kitchens across India and abroad.
-              </p>
             </div>
 
-            <div className="hm-stories">
-              {featuredStories.map((story) => (
-                <article key={story.name} className="hm-story">
-                  <q>{story.quote}</q>
-                  <span className="result">{story.result}</span>
-                  <div className="who">
-                    <i aria-hidden="true">{story.initial}</i>
-                    <div>
-                      <b>{story.name}</b>
-                      <small>{story.program}</small>
-                    </div>
-                  </div>
-                </article>
-              ))}
+            <ReviewReels
+              items={HOME_REVIEW_MEDIA}
+              layout="carousel"
+              ariaLabel="Client video and screenshot reviews"
+            />
 
-              {PLACEHOLDER_STORIES.map((placeholder) => (
-                <article
-                  key={placeholder.id}
-                  className="hm-story hm-story--placeholder"
-                >
-                  <span className="hm-placeholder-label">
-                    Replace with real testimonial
-                  </span>
-                  <q>{placeholder.quote}</q>
-                  <span className="result">{placeholder.result}</span>
-                  <div className="who">
-                    <i aria-hidden="true">{placeholder.initial}</i>
-                    <div>
-                      <b>{placeholder.name}</b>
-                      <small>{placeholder.program}</small>
-                    </div>
-                  </div>
-                </article>
-              ))}
+            <div className="hm-reel-cta-row">
+              <Link className="btn btn-primary" href="/stories">
+                View All Reviews
+              </Link>
             </div>
-
-            {/* Optional Before / After lab result card — uncomment and pass real, verified client numbers:
-            <div className="hm-results-slot">
-              <ResultCard
-                markerName="HbA1c"
-                beforeValue="7.4%"
-                afterValue="5.9%"
-                timeframe="12 weeks"
-                note="With medical supervision and Tamil-friendly home meals."
-              />
-            </div>
-            */}
-
-            <VideoIntroBlock />
           </div>
         </section>
 

@@ -4,9 +4,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BookingSection } from "@/components/BookingSection";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { StoryGrid } from "@/components/StoryGrid";
+import { ReviewReels } from "@/components/ReviewReels";
 import { Reveal } from "@/components/Reveal";
 import { buildBreadcrumbJsonLd } from "@/lib/content";
+import { REVIEW_MEDIA } from "@/lib/reviews";
 import { SITE_CONTACT, SITE_URL } from "@/lib/services";
 
 export const metadata: Metadata = {
@@ -65,7 +66,11 @@ export default function StoriesPage() {
             </p>
           </div>
 
-          <StoryGrid />
+          <ReviewReels
+            items={REVIEW_MEDIA}
+            layout="grid"
+            ariaLabel="All client video and screenshot reviews"
+          />
         </section>
 
         <section
