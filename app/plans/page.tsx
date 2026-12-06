@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BookingSection } from "@/components/BookingSection";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { PlanGrid } from "@/components/PlanGrid";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/Reveal";
+import { buildBreadcrumbJsonLd } from "@/lib/content";
 import { SITE_CONTACT, SITE_URL } from "@/lib/services";
 
 export const metadata: Metadata = {
@@ -29,54 +32,6 @@ export const metadata: Metadata = {
   },
 };
 
-const PLANS = [
-  {
-    name: "1 Month Plan",
-    duration: "1 month · to get started",
-    comparePrice: "₹12,499",
-    price: "₹9,999",
-    discount: "20% off",
-    features: [
-      "Personalised clinical diet chart",
-      "Daily follow-up check-ins",
-      "Direct WhatsApp chat support",
-      "Tamil & Indian meal swap options",
-    ],
-    featured: false,
-  },
-  {
-    name: "2 Months Plan",
-    duration: "2 months · steady hormone & fat-loss momentum",
-    comparePrice: "₹18,749",
-    price: "₹14,999",
-    discount: "20% off",
-    tag: "Most chosen",
-    features: [
-      "Personalised clinical diet chart",
-      "Daily follow-up review calls",
-      "Direct WhatsApp support",
-      "Blood report evaluation & plan updates",
-      "Eating-out & travel guidance",
-    ],
-    featured: true,
-  },
-  {
-    name: "3 Months Plan",
-    duration: "3 months · complete transformation",
-    comparePrice: "₹31,249",
-    price: "₹24,999",
-    discount: "20% off",
-    features: [
-      "Personalised clinical diet chart",
-      "Daily follow-up review calls",
-      "Plan reviewed against new lab reports",
-      "Priority WhatsApp support",
-      "Long-term maintenance transition",
-    ],
-    featured: false,
-  },
-];
-
 const PLAN_FAQS = [
   {
     question: "How do I start before choosing a 1, 2 or 3-month plan?",
@@ -99,23 +54,10 @@ export default function PlansPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: SITE_URL,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Plans",
-            item: `${SITE_URL}/plans`,
-          },
-        ],
-      },
+      buildBreadcrumbJsonLd([
+        { label: "Home", href: "/" },
+        { label: "Plans", href: "/plans" },
+      ]),
       {
         "@type": "OfferCatalog",
         name: "Clinical Nutrition Plans & Consultation Fees",
@@ -166,11 +108,7 @@ export default function PlansPage() {
 
       <main id="main-content">
         <section className="wrap" aria-labelledby="plans-hero-heading">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Plans</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Plans" }]} />
 
           <div className="head">
             <span className="hello" style={{ justifySelf: "start" }}>
@@ -190,39 +128,7 @@ export default function PlansPage() {
             </p>
           </div>
 
-          <div className="plan-grid">
-            {PLANS.map((plan) => (
-              <div
-                key={plan.name}
-                className={plan.featured ? "plan pick" : "plan"}
-              >
-                {plan.tag ? <span className="tag">{plan.tag}</span> : null}
-                <h2>{plan.name}</h2>
-                <p className="for">{plan.duration}</p>
-                <div className="price-row">
-                  <span className="price">{plan.price}</span>
-                  <s
-                    className="price-compare"
-                    aria-label={`Regular price ${plan.comparePrice}`}
-                  >
-                    {plan.comparePrice}
-                  </s>
-                  <span className="price-save">{plan.discount}</span>
-                </div>
-                <ul>
-                  {plan.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-                <a
-                  className={plan.featured ? "btn btn-primary" : "btn btn-ghost"}
-                  href="#book"
-                >
-                  Get Started
-                </a>
-              </div>
-            ))}
-          </div>
+          <PlanGrid headingLevel="h2" />
         </section>
 
         <section
@@ -236,14 +142,11 @@ export default function PlansPage() {
               </h2>
             </div>
 
-            <div className="ref-faq-list">
-              {PLAN_FAQS.map((faq) => (
-                <details key={faq.question} className="ref-faq-item">
-                  <summary>{faq.question}</summary>
-                  <p>{faq.answer}</p>
-                </details>
-              ))}
-            </div>
+            <FaqAccordion
+              items={PLAN_FAQS}
+              listClassName="ref-faq-list"
+              itemClassName="ref-faq-item"
+            />
           </Reveal>
         </section>
 

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BookingSection } from "@/components/BookingSection";
-import { Reveal } from "@/components/Reveal";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { buildBreadcrumbJsonLd, PHONE_TEL_HREF } from "@/lib/content";
 import { SITE_CONTACT, SITE_URL } from "@/lib/services";
 
 export const metadata: Metadata = {
@@ -32,23 +32,10 @@ export default function ContactPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: SITE_URL,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Contact & Book Now",
-            item: `${SITE_URL}/contact`,
-          },
-        ],
-      },
+      buildBreadcrumbJsonLd([
+        { label: "Home", href: "/" },
+        { label: "Contact & Book Now", href: "/contact" },
+      ]),
       {
         "@type": "ContactPage",
         name: `Contact ${SITE_CONTACT.brand}`,
@@ -75,11 +62,12 @@ export default function ContactPage() {
 
       <main id="main-content">
         <section className="wrap" aria-labelledby="contact-hero-heading">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Contact &amp; Book Now</span>
-          </nav>
+          <Breadcrumb
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Contact & Book Now" },
+            ]}
+          />
 
           <div className="head">
             <span className="hello" style={{ justifySelf: "start" }}>
@@ -127,9 +115,7 @@ export default function ContactPage() {
                 Book a 1-on-1 Phone Call Consultation to walk through your lab
                 markers, symptoms and daily routine.
               </p>
-              <a
-                href={`tel:${SITE_CONTACT.phonePrimaryDisplay.replace(/\s+/g, "")}`}
-              >
+              <a href={PHONE_TEL_HREF}>
                 Call {SITE_CONTACT.phonePrimaryDisplay} →
               </a>
             </article>

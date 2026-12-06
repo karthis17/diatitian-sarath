@@ -6,7 +6,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { BookingSection } from "@/components/BookingSection";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/Reveal";
+import { buildBreadcrumbJsonLd } from "@/lib/content";
 import {
   getServiceBySlug,
   SERVICES,
@@ -78,29 +81,11 @@ export default async function ServiceDetailPage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: SITE_URL,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Programs",
-            item: `${SITE_URL}/services`,
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            name: service.title,
-            item: pageUrl,
-          },
-        ],
-      },
+      buildBreadcrumbJsonLd([
+        { label: "Home", href: "/" },
+        { label: "Programs", href: "/services" },
+        { label: service.title, href: `/services/${service.slug}` },
+      ]),
       {
         "@type": "Service",
         name: `${service.title} Nutrition Program`,
@@ -162,13 +147,13 @@ export default async function ServiceDetailPage({
           aria-labelledby="service-hero-heading"
         >
           <div>
-            <nav className="breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link>
-              <span aria-hidden="true">/</span>
-              <Link href="/services">Programs</Link>
-              <span aria-hidden="true">/</span>
-              <span>{service.title}</span>
-            </nav>
+            <Breadcrumb
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Programs", href: "/services" },
+                { label: service.title },
+              ]}
+            />
 
             <span className="hello">
               {service.eyebrow}
@@ -345,14 +330,7 @@ export default async function ServiceDetailPage({
               <div className="head" style={{ marginBottom: "1rem" }}>
                 <h2>Common questions on {service.title}</h2>
               </div>
-              <div className="faq">
-                {service.faqs.map((faq) => (
-                  <details key={faq.question}>
-                    <summary>{faq.question}</summary>
-                    <p>{faq.answer}</p>
-                  </details>
-                ))}
-              </div>
+              <FaqAccordion items={service.faqs} />
             </div>
           </Reveal>
         </section>

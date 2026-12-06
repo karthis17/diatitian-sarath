@@ -3,7 +3,10 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BookingSection } from "@/components/BookingSection";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { StoryGrid } from "@/components/StoryGrid";
 import { Reveal } from "@/components/Reveal";
+import { buildBreadcrumbJsonLd } from "@/lib/content";
 import { SITE_CONTACT, SITE_URL } from "@/lib/services";
 
 export const metadata: Metadata = {
@@ -28,59 +31,13 @@ export const metadata: Metadata = {
   },
 };
 
-const CLIENT_STORIES = [
-  {
-    quote:
-      "My cycles became regular after 4 months with Sarath. The best part was I never had to starve myself or cut out home food.",
-    result: "Regular cycles in 4 months",
-    initial: "P",
-    name: "Priya S.",
-    program: "PCOS / PCOD & weight balance",
-  },
-  {
-    quote:
-      "With simple Tamil-friendly swaps and daily check-ins, my thyroid fatigue eased and I lost 6 kg steadily without feeling weak.",
-    result: "6 kg fat loss & steady energy",
-    initial: "K",
-    name: "Kavitha M.",
-    program: "Thyroid health & fat loss",
-  },
-  {
-    quote:
-      "After delivery I was exhausted and worried about milk supply. Sarath built quick family-pot meals that restored my energy and helped me drop 5 kg safely.",
-    result: "5 kg gentle fat loss & better energy",
-    initial: "A",
-    name: "Anitha R.",
-    program: "Postpartum & lactation recovery",
-  },
-  {
-    quote:
-      "Daily WhatsApp follow-ups kept me consistent even during work travel and family weddings. No rebound weight after finishing my 3-month plan.",
-    result: "8 kg lost with zero rebound",
-    initial: "D",
-    name: "Deepa V.",
-    program: "Sustainable weight & fat loss",
-  },
-];
-
 export default function StoriesPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Stories",
-        item: `${SITE_URL}/stories`,
-      },
-    ],
+    ...buildBreadcrumbJsonLd([
+      { label: "Home", href: "/" },
+      { label: "Stories", href: "/stories" },
+    ]),
   };
 
   return (
@@ -94,11 +51,7 @@ export default function StoriesPage() {
 
       <main id="main-content">
         <section className="wrap" aria-labelledby="stories-hero-heading">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Stories</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Stories" }]} />
 
           <div className="head">
             <span className="hello" style={{ justifySelf: "start" }}>
@@ -112,21 +65,7 @@ export default function StoriesPage() {
             </p>
           </div>
 
-          <div className="stories">
-            {CLIENT_STORIES.map((story) => (
-              <article key={story.name} className="story">
-                <q>{story.quote}</q>
-                <span className="result">{story.result}</span>
-                <div className="who">
-                  <i aria-hidden="true">{story.initial}</i>
-                  <div>
-                    <b>{story.name}</b>
-                    <small>{story.program}</small>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <StoryGrid />
         </section>
 
         <section

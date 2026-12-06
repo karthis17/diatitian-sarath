@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { BookingSection } from "@/components/BookingSection";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
 export const metadata: Metadata = {
   title: "Nutrition Programs & Services",
@@ -18,11 +18,7 @@ export default function ServicesIndexPage() {
 
       <main id="main-content">
         <section className="wrap" style={{ paddingBottom: "2rem" }}>
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <span>Programs</span>
-          </nav>
+          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Programs" }]} />
 
           <div className="head">
             <span className="hello" style={{ justifySelf: "start" }}>
