@@ -1,0 +1,17 @@
+{
+  "name": "Dietitian Sarath — Clinical Dietitian & Nutrition Expert",
+  "short_name": "Dietitian Sarath",
+  "description": "Evidence-based, practical and Tamil-friendly online nutrition programs by Dietitian Sarath (MSc Clinical Nutrition).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#fffbfc",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}
+

@@ -1,0 +1,49 @@
+{
+  "name": "Dietitian Sarath",
+  "practitioner": "Dietitian Sarath Kumar P",
+  "credentials": [
+    "MSc Clinical Nutrition",
+    "NASM Certified Nutrition Coach"
+  ],
+  "experienceYears": "12+",
+  "description": "Evidence-based, practical and Tamil-friendly online clinical nutrition programs with daily WhatsApp follow-ups.",
+  "url": "https://dietitiansarath.com/",
+  "version": "1.0.0",
+  "serviceArea": "India and Worldwide (Online)",
+  "consultations": [
+    {
+      "name": "Phone Call Consultation",
+      "priceINR": 800
+    },
+    {
+      "name": "WhatsApp Chat Consultation",
+      "priceINR": 500
+    }
+  ],
+  "capabilities": [
+    "Weight Loss & Fat Loss",
+    "PCOS / PCOD Management",
+    "Thyroid Health",
+    "Fertility & Conception Support",
+    "Periods & Hormone Balance",
+    "Menopause / Perimenopause Care",
+    "Postpartum Recovery",
+    "Overall Women's Wellness",
+    "Fatty Liver & Metabolic Care",
+    "Diabetes & Blood Sugar Care"
+  ],
+  "pages": [
+    "https://dietitiansarath.com/",
+    "https://dietitiansarath.com/about/",
+    "https://dietitiansarath.com/services/",
+    "https://dietitiansarath.com/plans/",
+    "https://dietitiansarath.com/stories/",
+    "https://dietitiansarath.com/contact/"
+  ],
+  "contact": {
+    "email": "hello@dietitiansarath.com",
+    "phone": "+91 6381601975",
+    "whatsapp": "https://wa.me/916381601975"
+  }
+}
+

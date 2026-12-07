@@ -4,11 +4,22 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ServiceGrid } from "@/components/ServiceGrid";
 import { BookingSection } from "@/components/BookingSection";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { SITE_CONTACT, SITE_URL } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "Nutrition Programs & Services",
   description:
     "Explore evidence-based, practical and Tamil-friendly nutrition programs by Dietitian Sarath (MSc Clinical Nutrition) for weight loss, PCOS/PCOD, thyroid, fertility, hormone balance, menopause, postpartum recovery and women’s wellness.",
+  alternates: {
+    canonical: "/services/",
+  },
+  openGraph: {
+    title: `Nutrition Programs & Services | ${SITE_CONTACT.brand}`,
+    description:
+      "Explore all 10 online clinical nutrition programs built around everyday Tamil & Indian home meals.",
+    url: `${SITE_URL}/services/`,
+    type: "website",
+  },
 };
 
 export default function ServicesIndexPage() {

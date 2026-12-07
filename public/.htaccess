@@ -1,0 +1,110 @@
+# ----------------------------------------
+# Prevent Directory Browsing & Default Index
+# ----------------------------------------
+Options -Indexes
+DirectoryIndex index.html
+
+# ----------------------------------------
+# Custom Error Pages
+# Prevents host default 403/500 pages from injecting external scripts
+# ----------------------------------------
+ErrorDocument 400 /404.html
+ErrorDocument 401 /404.html
+ErrorDocument 403 /404.html
+ErrorDocument 404 /404.html
+ErrorDocument 500 /404.html
+
+# ----------------------------------------
+# MIME types
+# ----------------------------------------
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/avif .avifs
+  AddType image/webp .webp
+  AddType video/webm .webm
+  AddType video/mp4 .mp4
+  AddType font/woff2 .woff2
+  AddType application/javascript .js
+  AddType text/css .css
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# ----------------------------------------
+# Caching
+# ----------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Hashed Next.js build assets & static media: safe to cache for 1 year
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType video/webm "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+</IfModule>
+
+<IfModule mod_setenvif.c>
+  SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Enforce HSTS on all HTTPS responses (max-age 1 year)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+
+  # Next.js hashed assets and static media: safe to cache
+  <FilesMatch "\.(js|css|woff2?|ttf|otf|jpe?g|png|webp|avif|svg|ico|mp4|webm)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # HTML files must never be cached as immutable so updates show immediately
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests"
+  </FilesMatch>
+</IfModule>
+
+# ----------------------------------------
+# Next.js static-export routing & fallback
+# ----------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS and canonical non-www domain (allow Let's Encrypt ACME HTTP-01 checks)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://dietitiansarath.com%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(?:www|mail)\.dietitiansarath\.com$ [NC]
+  RewriteRule ^ https://dietitiansarath.com%{REQUEST_URI} [R=301,L]
+
+  # Return 404 (not 403) for source maps and hidden dot-paths so host 403 error pages are never triggered
+  RewriteRule \.map$ - [R=404,L]
+  RewriteRule (^|/)\.(git|env|DS_Store) - [R=404,L]
+
+  # Serve existing files directly
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Serve existing directories with index.html directly
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^ - [L]
+
+  # Never route Next.js internal assets through index.html
+  RewriteRule ^_next/ - [L]
+
+  # Return proper 404 for unknown routes instead of soft-200 index.html
+  RewriteRule . - [R=404,L]
+</IfModule>
+

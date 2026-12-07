@@ -163,6 +163,50 @@ export function ReviewReels({
     }
   }
 
+  function renderCard(item: ReviewMediaItem, idx: number, extraClass = "") {
+    return (
+      <button
+        key={item.id}
+        type="button"
+        className={extraClass ? `hm-reel-card ${extraClass}` : "hm-reel-card"}
+        onClick={() => openModal(idx)}
+        aria-label={
+          item.type === "video" ? `Play ${item.alt}` : `View ${item.alt}`
+        }
+      >
+        {item.type === "video" ? (
+          <>
+            <video
+              src={`${item.src}#t=0.1`}
+              muted
+              playsInline
+              preload="metadata"
+              className="hm-reel-thumb"
+            />
+            <span className="hm-reel-play-badge" aria-hidden="true">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
+              </svg>
+            </span>
+          </>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={item.src}
+            alt={item.alt}
+            loading="lazy"
+            className="hm-reel-thumb"
+          />
+        )}
+      </button>
+    );
+  }
+
   return (
     <div className="hm-reel-section">
       {layout === "carousel" ? (
@@ -194,49 +238,7 @@ export function ReviewReels({
             role="region"
             aria-label={ariaLabel}
           >
-            {items.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                className="hm-reel-card"
-                onClick={() => openModal(idx)}
-                aria-label={
-                  item.type === "video"
-                    ? `Play ${item.alt}`
-                    : `View ${item.alt}`
-                }
-              >
-                {item.type === "video" ? (
-                  <>
-                    <video
-                      src={`${item.src}#t=0.1`}
-                      muted
-                      playsInline
-                      preload="metadata"
-                      className="hm-reel-thumb"
-                    />
-                    <span className="hm-reel-play-badge" aria-hidden="true">
-                      <svg
-                        width="22"
-                        height="22"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                      >
-                        <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
-                      </svg>
-                    </span>
-                  </>
-                ) : (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    loading="lazy"
-                    className="hm-reel-thumb"
-                  />
-                )}
-              </button>
-            ))}
+            {items.map((item, idx) => renderCard(item, idx))}
           </div>
 
           <button
@@ -262,49 +264,7 @@ export function ReviewReels({
         </div>
       ) : (
         <div className="hm-reel-grid" role="region" aria-label={ariaLabel}>
-          {items.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              className="hm-reel-card hm-reel-card--grid"
-              onClick={() => openModal(idx)}
-              aria-label={
-                item.type === "video"
-                  ? `Play ${item.alt}`
-                  : `View ${item.alt}`
-              }
-            >
-              {item.type === "video" ? (
-                <>
-                  <video
-                    src={`${item.src}#t=0.1`}
-                    muted
-                    playsInline
-                    preload="metadata"
-                    className="hm-reel-thumb"
-                  />
-                  <span className="hm-reel-play-badge" aria-hidden="true">
-                    <svg
-                      width="22"
-                      height="22"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z" />
-                    </svg>
-                  </span>
-                </>
-              ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  loading="lazy"
-                  className="hm-reel-thumb"
-                />
-              )}
-            </button>
-          ))}
+          {items.map((item, idx) => renderCard(item, idx, "hm-reel-card--grid"))}
         </div>
       )}
 

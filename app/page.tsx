@@ -7,13 +7,10 @@ import { BookingSection } from "@/components/BookingSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ReviewReels } from "@/components/ReviewReels";
 import { FloatingCtas } from "@/components/FloatingCtas";
-// Optional before/after lab result card — import and render only when you have real, verified lab numbers:
-// import { ResultCard } from "@/components/ResultCard";
 import { HOME_FAQS, PLANS } from "@/lib/content";
 import { HOME_REVIEW_MEDIA } from "@/lib/reviews";
 import { SERVICES, SITE_CONTACT, SITE_URL } from "@/lib/services";
 import sarathHero from "@/public/images/sarath-hero.jpg";
-import plumKitchenImg from "@/public/images/services/pcod-pcos.jpg";
 
 export const metadata: Metadata = {
   alternates: {

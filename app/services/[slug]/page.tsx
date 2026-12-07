@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ServiceGrid } from "@/components/ServiceGrid";
 import { BookingSection } from "@/components/BookingSection";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -16,6 +15,8 @@ import {
   SITE_CONTACT,
   SITE_URL,
 } from "@/lib/services";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return SERVICES.map((service) => ({
@@ -75,7 +76,6 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
-  const otherServices = SERVICES.filter((item) => item.slug !== service.slug);
   const pageUrl = `${SITE_URL}/services/${service.slug}`;
 
   const jsonLd = {

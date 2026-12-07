@@ -11,14 +11,6 @@ export interface PlanItem {
   featured: boolean;
 }
 
-export interface ClientStory {
-  quote: string;
-  result: string;
-  initial: string;
-  name: string;
-  program: string;
-}
-
 export interface FaqItem {
   question: string;
   answer: string;
@@ -76,41 +68,6 @@ export const PLANS: readonly PlanItem[] = [
       "Long-term maintenance transition",
     ],
     featured: false,
-  },
-];
-
-export const CLIENT_STORIES: readonly ClientStory[] = [
-  {
-    quote:
-      "My cycles became regular after 4 months with Sarath. The best part was I never had to starve myself or cut out home food.",
-    result: "Regular cycles in 4 months",
-    initial: "P",
-    name: "Priya S.",
-    program: "PCOS / PCOD & weight balance",
-  },
-  {
-    quote:
-      "With simple Tamil-friendly swaps and daily check-ins, my thyroid fatigue eased and I lost 6 kg steadily without feeling weak.",
-    result: "6 kg fat loss & steady energy",
-    initial: "K",
-    name: "Kavitha M.",
-    program: "Thyroid health & fat loss",
-  },
-  {
-    quote:
-      "After delivery I was exhausted and worried about milk supply. Sarath built quick family-pot meals that restored my energy and helped me drop 5 kg safely.",
-    result: "5 kg gentle fat loss & better energy",
-    initial: "A",
-    name: "Anitha R.",
-    program: "Postpartum & lactation recovery",
-  },
-  {
-    quote:
-      "Daily WhatsApp follow-ups kept me consistent even during work travel and family weddings. No rebound weight after finishing my 3-month plan.",
-    result: "8 kg lost with zero rebound",
-    initial: "D",
-    name: "Deepa V.",
-    program: "Sustainable weight & fat loss",
   },
 ];
 
