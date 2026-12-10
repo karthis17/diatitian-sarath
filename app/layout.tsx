@@ -107,7 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${youngSerif.variable} ${figtree.variable}`}
     >
-      <body>
+      <body suppressHydrationWarning={process.env.NODE_ENV === "development"}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
