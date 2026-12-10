@@ -38,6 +38,7 @@ export function SiteFooter() {
           <Link href="/about">About</Link>
           <Link href="/services">All Programs</Link>
           <Link href="/plans">Plans &amp; Pricing</Link>
+          <Link href="/webinar">Live Webinar</Link>
           <Link href="/stories">Success Stories</Link>
           <Link href="/contact">Contact &amp; Book Now</Link>
         </div>
@@ -59,6 +60,10 @@ export function SiteFooter() {
             WhatsApp / Call ({SITE_CONTACT.phoneSecondaryDisplay})
           </a>
           <a href={`mailto:${SITE_CONTACT.email}`}>{SITE_CONTACT.email}</a>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
+          <Link href="/cancellation-and-refund">Cancellation &amp; Refund Policy</Link>
+          <Link href="/shipping-and-delivery">Shipping &amp; Digital Delivery Policy</Link>
         </div>
 
         <p className="fine">

@@ -49,6 +49,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...["webinar", "privacy-policy", "terms-and-conditions", "cancellation-and-refund", "shipping-and-delivery"].map((route) => ({
+      url: `${SITE_URL}/${route}/`,
+    })),
     ...serviceEntries,
   ];
 }

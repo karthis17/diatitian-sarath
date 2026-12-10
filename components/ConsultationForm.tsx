@@ -12,6 +12,9 @@ interface FieldErrors {
   phone?: string;
 }
 
+const CONSULTATION_ENDPOINT =
+  "https://script.google.com/macros/s/AKfycbzLX_tedsTBSs_w3CXGYLNdJgf4-QlYYeqPUAU0aNPE8A9Bvlw5R0w_k7upu36MHQgBdQ/exec";
+
 const CONSULTATION_TYPES = [
   "Phone Call Consultation — ₹800",
   "WhatsApp Chat Consultation — ₹500",
@@ -31,6 +34,8 @@ export function ConsultationForm({
   const [bestTime, setBestTime] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState("");
 
   function validate(): FieldErrors {
     const nextErrors: FieldErrors = {};
@@ -38,15 +43,17 @@ export function ConsultationForm({
       nextErrors.name = "Enter your full name so we know how to address you.";
     }
     const digits = phone.replace(/\D/g, "");
-    if (digits.length < 10) {
+    if (!/^\+?[\d\s()-]+$/.test(phone.trim()) || digits.length < 10 || digits.length > 15) {
       nextErrors.phone =
-        "Enter a valid 10-digit WhatsApp number (e.g. +91 98765 43210).";
+        "Enter a valid WhatsApp number (e.g. +91 98765 43210).";
     }
     return nextErrors;
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting || submitted) return;
+    setSubmissionError("");
     const nextErrors = validate();
     setErrors(nextErrors);
 
@@ -59,7 +66,28 @@ export function ConsultationForm({
       return;
     }
 
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const response = await fetch(CONSULTATION_ENDPOINT, {
+        method: "POST",
+        credentials: "omit",
+        body: new URLSearchParams({
+          name: name.trim(),
+          phone: phone.trim(),
+          consultType,
+          goal,
+          bestTime: bestTime.trim(),
+        }),
+      });
+      if (!response.ok || (await response.json()).ok !== true) {
+        throw new Error("The submission was not confirmed.");
+      }
+      setSubmitted(true);
+    } catch {
+      setSubmissionError("We couldn’t confirm your request. You can send it directly on WhatsApp.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   const prefilledWhatsapp = `${SITE_CONTACT.whatsappPrimaryUrl}?text=${encodeURIComponent(
@@ -78,6 +106,7 @@ export function ConsultationForm({
           name="name"
           placeholder="e.g. Priya Sharma…"
           autoComplete="name"
+          maxLength={120}
           required
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? `${formId}-name-err` : undefined}
@@ -161,14 +190,24 @@ export function ConsultationForm({
           name="bestTime"
           placeholder="e.g. Weekdays after 6 pm…"
           autoComplete="off"
+          maxLength={200}
           value={bestTime}
           onChange={(e) => setBestTime(e.target.value)}
         />
       </label>
 
-      <button className="btn btn-primary" type="submit" disabled={submitted}>
-        {submitted ? "Request Received" : "Request Consultation"}
+      <button className="btn btn-primary" type="submit" disabled={submitting || submitted}>
+        {submitted ? "Request Received" : submitting ? "Sending…" : "Request Consultation"}
       </button>
+
+      {submissionError && (
+        <p className="field-error" role="alert">
+          {submissionError}{" "}
+          <a href={prefilledWhatsapp} target="_blank" rel="noopener noreferrer">
+            Send on WhatsApp
+          </a>
+        </p>
+      )}
 
       {submitted && (
         <p className="form-ok" role="status" aria-live="polite">
