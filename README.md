@@ -29,8 +29,16 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy to dietitiansarath.com
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Run deployment commands in PowerShell on your computer, from the project directory. If you are logged into the server, type `exit` first. The deploy script uses the local `tar`, `scp`, and `ssh` commands.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The local `.env.deploy` contains the SSH host, port, username and the destination `~/domains/dietitiansarath.com/public_html`. On a fresh checkout, run `Copy-Item .env.deploy.example .env.deploy` to create it.
+
+```powershell
+npm run deploy
+```
+
+Enter your hosting SSH password when prompted. Upload and publication use separate connections, so you may see two prompts. For key-based login, set `SSH_KEY_PATH` in `.env.deploy`.
+
+Deployment builds the static site, packages the contents of `out/` including `.htaccess`, and copies them into the existing web root. Files present only on the server, including older exported routes, stay in place. To retry the same build after a connection failure, run `npm run deploy -- --skip-build`.

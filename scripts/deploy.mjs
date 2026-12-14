@@ -52,24 +52,25 @@ function main() {
   const sshHost = process.env.SSH_HOST?.trim();
   const sshUser = process.env.SSH_USER?.trim();
   const sshPort = process.env.SSH_PORT?.trim() || "22";
-  const rawKeyPath = process.env.SSH_KEY_PATH?.trim() || "~/.ssh/gitlab-deploy";
-  const rawDeployDir = process.env.DEPLOY_DIR?.trim() || "public_html";
+  const rawKeyPath = process.env.SSH_KEY_PATH?.trim();
+  const rawDeployDir = process.env.DEPLOY_DIR?.trim();
   const skipBuild = process.argv.includes("--skip-build");
 
-  if (!sshHost || !sshUser) {
+  if (!sshHost || !sshUser || !rawDeployDir) {
     console.error(
-      "Missing SSH_HOST or SSH_USER. Create .env.deploy from .env.deploy.example and fill in your cPanel SSH details."
+      "Set SSH_HOST, SSH_USER and DEPLOY_DIR in .env.deploy. See .env.deploy.example."
     );
     process.exit(1);
   }
 
-  const sshKeyPath = resolveKeyPath(rawKeyPath);
-  if (!fs.existsSync(sshKeyPath)) {
+  const sshKeyPath = rawKeyPath && resolveKeyPath(rawKeyPath);
+  if (sshKeyPath && !fs.existsSync(sshKeyPath)) {
     console.error(`SSH private key not found at: ${sshKeyPath}`);
     process.exit(1);
   }
 
   const remoteTargetDir = resolveRemoteDir(rawDeployDir);
+  const identityArgs = sshKeyPath ? ["-i", sshKeyPath] : [];
 
   if (!skipBuild) {
     console.log("1/4 Building static export (npm run build:export)...");
@@ -95,7 +96,7 @@ function main() {
 
   const archiveName = `dietitiansarath-deploy-${Date.now()}.tar.gz`;
   const localArchive = path.join(os.tmpdir(), archiveName);
-  const remoteArchive = `~/${archiveName}`;
+  const remoteArchive = archiveName;
   const target = `${sshUser}@${sshHost}`;
 
   try {
@@ -108,8 +109,7 @@ function main() {
     execFileSync(
       "scp",
       [
-        "-i",
-        sshKeyPath,
+        ...identityArgs,
         "-P",
         sshPort,
         "-o",
@@ -121,27 +121,25 @@ function main() {
     );
 
     console.log(
-      `4/4 Replacing files in ${rawDeployDir} (preserving .well-known & cgi-bin)...`
+      `4/4 Publishing exported files to ${rawDeployDir}...`
     );
     const remoteCmd = [
       "set -eu",
       `TARGET_DIR="${remoteTargetDir}"`,
       `ARCHIVE="$HOME/${archiveName}"`,
-      `STAGE_DIR="$HOME/.deploy_staging_$$"`,
-      'mkdir -p "$STAGE_DIR" "$TARGET_DIR"',
-      'if ! tar -xzf "$ARCHIVE" -C "$STAGE_DIR" || [ ! -f "$STAGE_DIR/index.html" ] || [ ! -f "$STAGE_DIR/.htaccess" ]; then rm -f "$ARCHIVE"; rm -rf "$STAGE_DIR"; echo "ERROR: Staging verification failed." >&2; exit 1; fi',
-      'rm -f "$ARCHIVE"',
-      'find "$TARGET_DIR" -mindepth 1 -maxdepth 1 ! -name ".well-known" ! -name "cgi-bin" -exec rm -rf {} +',
+      'STAGE_DIR=$(mktemp -d "$HOME/.deploy_staging_XXXXXX")',
+      `trap 'rm -f "$ARCHIVE"; rm -rf "$STAGE_DIR"' EXIT`,
+      'cd "$TARGET_DIR"',
+      'tar -xzf "$ARCHIVE" -C "$STAGE_DIR"',
+      'test -f "$STAGE_DIR/index.html" && test -f "$STAGE_DIR/.htaccess" || exit 1',
       'cp -a "$STAGE_DIR"/. "$TARGET_DIR"/',
-      'rm -rf "$STAGE_DIR"',
-      'echo "Deploy complete: $TARGET_DIR updated cleanly."',
+      'echo "Deploy complete: $TARGET_DIR"',
     ].join("; ");
 
     execFileSync(
       "ssh",
       [
-        "-i",
-        sshKeyPath,
+        ...identityArgs,
         "-p",
         sshPort,
         "-o",

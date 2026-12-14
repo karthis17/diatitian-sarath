@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SITE_CONTACT } from "@/lib/services";
@@ -44,10 +45,15 @@ export function SiteHeader({ bookHref = "/contact#book" }: SiteHeaderProps) {
             translate="no"
             onClick={() => setMenuOpen(false)}
           >
-            <span className="dot" aria-hidden="true">
-              S
-            </span>
-            <span>Dietitian&nbsp;Sarath</span>
+            <Image
+              src="/images/logo/logo-landscape.png"
+              alt="Dietitian Sarath home"
+              width={1600}
+              height={448}
+              sizes="170px"
+              style={{ width: 170, height: "auto" }}
+              loading="eager"
+            />
           </Link>
 
           <nav className="site-nav" aria-label="Main">

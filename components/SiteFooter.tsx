@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SERVICES, SITE_CONTACT } from "@/lib/services";
+import Image from "next/image";
 
 export function SiteFooter() {
   return (
@@ -11,10 +12,15 @@ export function SiteFooter() {
             href="/"
             translate="no"
           >
-            <span className="dot" aria-hidden="true">
-              S
-            </span>
-            <span>Dietitian&nbsp;Sarath</span>
+            <Image
+              src="/images/logo/logo-landscape.png"
+              alt="Dietitian Sarath home"
+              width={1600}
+              height={448}
+              sizes="170px"
+              style={{ width: 170, height: "auto" }}
+              loading="eager"
+            />
           </Link>
           <p style={{ marginTop: "0.8rem", maxWidth: "32ch" }}>
             {SITE_CONTACT.title} · {SITE_CONTACT.credential}.

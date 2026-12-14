@@ -45,11 +45,6 @@ const SERVICE_CATEGORY_MAP: Record<string, ProgramCategory> = {
   "diabetes-care": "Weight & metabolism",
 };
 
-const PLAN_PER_MONTH: Record<string, string> = {
-  "1 Month Plan": "₹9,999 / month",
-  "2 Months Plan": "₹7,500 / month",
-  "3 Months Plan": "₹8,333 / month",
-};
 
 const PROCESS_STEPS = [
   {
@@ -386,9 +381,7 @@ export default function HomePage() {
                       </s>
                       <span className="price-save">{plan.discount}</span>
                     </div>
-                    <p className="hm-plan-monthly">
-                      {PLAN_PER_MONTH[plan.name]}
-                    </p>
+
                   </div>
 
                   <ul className="hm-plan-list">
